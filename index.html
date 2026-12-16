@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظام عمليات الحشود</title>
+<meta name="claude:search" content="نموذج أولي تفاعلي بالعربية لنظام إدارة ومتابعة موظفي إدارة الحشود في مركز تجاري، تحت إشراف إدارة الأمن. يضم لوحة متابعة مع بلاغات كثافة الحشود، وسجل حضور مع تحقق جغرافي تجريبي وإقرار حماية البيانات، وإدارة الفعاليات واشتراطاتها، وزر طوارئ للموظف يصل لغرفة الأمن، والسعة القصوى لكل موقع، وتسليم واستلام الورديات، والورديات الثلاث، والمواقع التشغيلية، والملاحظات والمخالفات، والتقارير مع تصدير Excel وPDF، وواجهة الموظف لتسجيل الحضور. تصميم لوحة مؤسسية بالأزرق الكحلي والأبيض والرمادي، ببيانات وهمية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f7,#0c121c);--card:light-dark(#fff,#141c29);--ink:light-dark(#0f1b2d,#e6ebf2);--mut:light-dark(#5d6878,#9ba7b7);--line:light-dark(#e1e5eb,#263243);--soft:light-dark(#f6f7f9,#1a2433);--navy:#0b2545;--navy2:light-dark(#13315c,#2b5c9e);--ok:light-dark(#18794e,#4cc38a);--okb:light-dark(#e6f4ec,#13301f);--warn:light-dark(#a15c07,#f0b45a);--warnb:light-dark(#fdf3e2,#33260f);--bad:light-dark(#c0362c,#ff7b70);--badb:light-dark(#fdeceb,#3a1a18);--info:light-dark(#1d4f91,#8fb6ef);--infob:light-dark(#e8eef8,#17263d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.cap,:root.cap[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.2;font-weight:700}h1{font-size:clamp(24px,3vw,32px)}h2{font-size:18px}h3{font-size:16px}
+p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#login{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#login .hero{background:radial-gradient(120% 90% at 80% 10%,#1b3d6e 0,#0b2545 55%,#071a33 100%);color:#fff;padding:32px clamp(24px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:32px;position:relative;overflow:hidden}
+#login .hero svg.art{width:min(520px,100%);align-self:center;flex:1;max-height:340px}
+.brand{display:flex;align-items:center;gap:12px}.brand .lg{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.brand b{display:block;font-size:15px}.brand small{opacity:.7;font-size:13px}
+#login .hero h1{font-size:clamp(30px,4vw,46px);max-width:14ch;position:relative}
+#login .hero p{max-width:46ch;opacity:.85;margin-top:14px;position:relative}
+#login .side{display:grid;place-items:center;padding:32px 20px}
+.lform{width:min(400px,100%);display:grid;gap:16px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.role{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:14px;text-align:start;cursor:pointer;display:grid;gap:8px;min-height:84px}
+.role[aria-pressed=true]{border-color:var(--navy2);background:var(--infob)}
+label.f{display:grid;gap:6px;font-weight:500;font-size:14px}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:16px;min-height:44px;width:100%}
+textarea{min-height:90px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
+.hint{font-size:13px;color:var(--mut)}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:14.5px;white-space:nowrap}
+.btn.pri{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.btn.dan{color:var(--bad)}.btn.sm{min-height:36px;padding:0 12px;font-size:13.5px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.demo{display:flex;gap:10px;align-items:flex-start;background:var(--warnb);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:14px}
+.demo .ic{color:var(--warn);margin-top:3px}
+@media(max-width:820px){#login{grid-template-columns:1fr}#login .hero{min-height:300px}}
+</style>
+<section id="login" hidden>
+  <div class="hero">
+    <div class="brand"><span class="lg" data-i="shield"></span><span><b>إدارة الأمن</b><small>المركز التجاري</small></span></div>
+    <svg class="art" viewBox="0 0 560 300" aria-hidden="true">
+      <defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5592"/><stop offset="1" stop-color="#132f57"/></linearGradient></defs>
+      <path d="M20 270 L280 150 L540 270 L280 300Z" fill="#0e2a4f"/>
+      <path d="M60 262 L280 160 L500 262 L280 288Z" fill="url(#fl)" opacity=".7"/>
+      <circle cx="280" cy="222" r="78" fill="none" stroke="#8fd3ff" stroke-opacity=".5" stroke-dasharray="4 6"/>
+      <circle cx="280" cy="222" r="40" fill="#8fd3ff" fill-opacity=".08"/>
+      <g fill="#cfe3ff"><circle cx="250" cy="210" r="5"/><circle cx="300" cy="200" r="5"/><circle cx="318" cy="236" r="5"/><circle cx="262" cy="246" r="5"/><circle cx="285" cy="226" r="5"/></g>
+      <circle cx="390" cy="196" r="5" fill="#ff8a7a"/>
+      <path d="M280 222 L280 120" stroke="#8fd3ff" stroke-opacity=".4"/>
+      <path d="M280 96c-12 0-22 10-22 22 0 16 22 34 22 34s22-18 22-34c0-12-10-22-22-22z" fill="#8fd3ff"/><circle cx="280" cy="118" r="8" fill="#0b2545"/>
+    </svg>
+    <div style="position:relative">
+      <h1>نظام إدارة عمليات الحشود</h1>
+      <p>متابعة حضور موظفي شركة إدارة الحشود المؤقتين، وتوزيعهم على المواقع التشغيلية عبر الورديات الثلاث، وتسجيل الملاحظات وإعداد التقارير — تحت إشراف إدارة الأمن.</p>
+    </div>
+  </div>
+  <div class="side">
+    <form class="lform" id="lf" novalidate>
+      <div><h1 style="font-size:28px">تسجيل الدخول</h1><p class="hint" style="margin-top:6px">اختر نوع الحساب للمتابعة.</p></div>
+      <div class="roles" role="group" aria-label="نوع الحساب">
+        <button type="button" class="role" id="rAdm" aria-pressed="true" data-r="adm"><span data-i="shield"></span><b>إدارة الأمن</b></button>
+        <button type="button" class="role" id="rEmp" aria-pressed="false" data-r="emp"><span data-i="user"></span><b>موظف إدارة الحشود</b></button>
+      </div>
+      <label class="f" id="uWrap">اسم المستخدم<input id="lu" value="security.admin" autocomplete="off"></label>
+      <label class="f" id="eWrap" hidden>الموظف (حسابات تجريبية)<select id="le"></select></label>
+      <label class="f">كلمة المرور<input id="lp" type="password" value="demo-password" autocomplete="off"><span class="hint">المصادقة غير مفعّلة في النموذج الأولي؛ أي قيمة مقبولة.</span></label>
+      <button class="btn pri" type="submit">تسجيل الدخول</button>
+      <div class="demo"><span data-i="flask"></span><span>نموذج أولي للمراجعة: الدخول تجريبي، والأسماء والأرقام وهمية، ولا يوجد ربط بقاعدة بيانات بعد.</span></div>
+    </form>
+  </div>
+</section>
+
+<style>
+#adm{height:100%;display:grid;grid-template-columns:250px minmax(0,1fr)}
+#sb{background:var(--navy);color:#dfe7f3;padding:18px 12px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow:auto}
+#sb .brand{padding:4px 8px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+#nav{display:grid;gap:2px}
+#nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:inherit;text-decoration:none;font-size:14.5px;min-height:42px}
+#nav a:hover{background:rgba(255,255,255,.06)}
+#nav a[aria-current=page]{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+#sb .foot{margin-top:auto;font-size:12.5px;opacity:.6;padding:0 10px}
+#top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px clamp(16px,3vw,28px);background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+#top .when{margin-inline-end:auto;line-height:1.35}#top .when b{display:block;font-size:14.5px}#top .when small{color:var(--mut);font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:500;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.85}
+.chip.plain::before{display:none}
+.chip.ok{color:var(--ok);background:var(--okb);border-color:transparent}.chip.warn{color:var(--warn);background:var(--warnb);border-color:transparent}.chip.bad{color:var(--bad);background:var(--badb);border-color:transparent}.chip.info{color:var(--info);background:var(--infob);border-color:transparent}
+#menuBtn{display:none}
+#main{padding:clamp(16px,3vw,28px);display:grid;gap:18px;max-width:1320px;width:100%;margin-inline:auto}
+.ph{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}.ph>div:first-child{margin-inline-end:auto}.ph p{color:var(--mut);margin-top:6px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card>header{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:14px}.card>header>div{margin-inline-end:auto}.card>header p{color:var(--mut);font-size:13.5px;margin-top:4px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+@media(max-width:900px){#adm{grid-template-columns:1fr}#sb{position:fixed;inset-block:0;inset-inline-start:0;width:270px;z-index:30;transform:translateX(100%);transition:transform .2s}#sb.open{transform:none}#menuBtn{display:inline-flex}#scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:25}}
+</style>
+<div id="adm" hidden>
+  <aside id="sb">
+    <div class="brand"><span class="lg" data-i="shield"></span><span><b>عمليات الحشود</b><small>إدارة الأمن</small></span></div>
+    <nav id="nav" aria-label="الأقسام"></nav>
+    <div class="foot">نموذج أولي · بيانات وهمية</div>
+  </aside>
+  <div style="min-width:0">
+    <div id="top">
+      <button class="btn sm" id="menuBtn" aria-label="القائمة"><span data-i="menu"></span></button>
+      <div class="when"><b id="tDate"></b><small id="tShift"></small></div>
+      <span class="chip warn">بيانات تجريبية</span>
+      <span class="hint">مسؤول الأمن (تجريبي)</span>
+      <button class="btn sm" data-out><span data-i="logout"></span>خروج</button>
+    </div>
+    <main id="main"></main>
+  </div>
+</div>
+<div id="scrim" hidden></div>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;border-top:3px solid var(--navy2)}
+.kpi{padding:14px 16px;border-inline-start:1px solid var(--line);display:grid;gap:2px}.kpi:first-child{border-inline-start:0}
+.kpi span{font-size:13px;color:var(--mut)}.kpi b{font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}.kpi small{font-size:12.5px;color:var(--mut)}
+.kpi.bad b{color:var(--bad)}.kpi.ok b{color:var(--ok)}.kpi.warn b{color:var(--warn)}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi:nth-child(4){border-inline-start:0}.kpi:nth-child(n+4){border-top:1px solid var(--line)}}
+@media(max-width:520px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{border-inline-start:1px solid var(--line)!important;border-top:1px solid var(--line)}.kpi:nth-child(odd){border-inline-start:0!important}.kpi:nth-child(-n+2){border-top:0}}
+.tl{position:relative;display:flex;height:44px;border-radius:8px;overflow:visible;margin:34px 0 16px;background:var(--soft)}
+.tl .seg{display:grid;place-items:center;font-size:13.5px;font-weight:600;color:var(--mut);background:color-mix(in srgb,var(--navy2) 12%,var(--soft));border-inline-start:2px solid var(--card)}
+.tl .seg:first-child{border-radius:0 8px 8px 0;border-inline-start:0}.tl .seg:last-child{border-radius:8px 0 0 8px}
+.tl .seg.now{background:var(--navy2);color:#fff}.tl .seg.done{background:color-mix(in srgb,var(--navy2) 28%,var(--soft));color:var(--ink)}
+.tl .mk{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--ink)}
+.tl .mk span{position:absolute;bottom:100%;transform:translateX(50%);background:var(--ink);color:var(--bg);font-size:12.5px;padding:1px 7px;border-radius:5px;margin-bottom:3px;white-space:nowrap}
+.sc{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:12px}
+.sc .hd{display:flex;gap:8px;align-items:flex-start}.sc .hd div{margin-inline-end:auto}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mini div{background:var(--soft);border-radius:7px;padding:6px;text-align:center}.mini span{display:block;font-size:12.5px;color:var(--mut)}.mini b{font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}.bar i{display:block;height:100%;background:var(--navy2);border-radius:99px}
+.bar.ok i{background:var(--ok)}.bar.warn i{background:var(--warn)}.bar.bad i{background:var(--bad)}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}.row .bar{grid-column:1/-1}
+.row small{color:var(--mut);font-size:13px}
+.list{display:grid}.li{display:flex;gap:12px;align-items:center;padding:10px 4px;border-top:1px solid var(--line);cursor:pointer;background:none;border-inline:0;border-bottom:0;text-align:start;width:100%;min-height:52px}.li:first-child{border-top:0}
+.li:hover{background:var(--soft)}
+.dens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}.dn{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:6px}.lv{display:flex;gap:3px}.lv i{flex:1;height:8px;border-radius:3px;background:var(--soft);border:1px solid var(--line)}
+.denb{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.denb .btn{flex-direction:column;min-height:88px;white-space:normal;padding:8px;gap:2px;border-width:2px;text-align:center}.denb .btn b{font-size:22px;line-height:1}.denb small{font-weight:400;font-size:12.5px;color:var(--mut)}
+#sosb{background:var(--badb);border:2px solid var(--bad);border-radius:12px;padding:14px 16px;display:grid;gap:10px}#sosb .li{cursor:default;border-color:color-mix(in srgb,var(--bad) 25%,transparent)}
+.sosbtn{width:100%;min-height:56px;border-radius:12px;border:0;background:#b3261e;color:#fff;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+label.ck{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}label.ck input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--navy2)}.li>div{margin-inline-end:auto}.li small{display:block;color:var(--mut);font-size:13px}
+</style>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th{font-weight:600;color:var(--mut);font-size:13px;text-align:start;padding:10px 10px;border-bottom:1px solid var(--line);background:var(--soft);white-space:nowrap}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tbody tr{cursor:pointer}.tbl tbody tr:hover td{background:var(--soft)}
+.tbl td small{display:block;color:var(--mut);font-size:12.5px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.flt{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.flt label{display:grid;gap:4px;font-size:13px;color:var(--mut);flex:1 1 160px}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+#modal{position:fixed;inset:0;z-index:50;background:rgba(5,12,24,.55);display:grid;place-items:center;padding:16px}
+#modal .box{background:var(--card);border-radius:14px;width:min(680px,100%);max-height:calc(100% - 20px);overflow:auto;padding:20px;border:1px solid var(--line)}
+#modal .mh{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}#modal .mh>div{margin-inline-end:auto}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:14.5px}.dl dt{color:var(--mut)}.dl dd{margin:0;font-weight:500}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+#toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:60;font-size:14.5px;max-width:calc(100% - 32px)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.big{font-size:40px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+</style>
+
+<style>
+#emp{min-height:100%;display:grid;grid-template-rows:auto 1fr}
+#emp .eh{background:var(--navy);color:#fff;padding:14px clamp(16px,4vw,32px);display:flex;align-items:center;gap:12px}
+#emp .eh .brand{margin-inline-end:auto}
+#emp .eh .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+#emain{padding:clamp(16px,4vw,32px);display:grid;gap:16px;max-width:760px;width:100%;margin-inline:auto;align-content:start}
+.punch{display:grid;place-items:center;gap:14px;padding:28px 18px;text-align:center}
+.pbtn{width:min(240px,70vw);aspect-ratio:1;border-radius:50%;border:0;background:radial-gradient(circle at 50% 35%,#2b5c9e,#0b2545);color:#fff;font-size:22px;font-weight:700;cursor:pointer;box-shadow:0 0 0 10px color-mix(in srgb,var(--navy2) 14%,transparent),0 14px 30px rgba(11,37,69,.3);display:grid;place-items:center;align-content:center;gap:6px}
+.pbtn small{font-size:14px;font-weight:500;opacity:.85}
+.pbtn.out{background:radial-gradient(circle at 50% 35%,#c25a4b,#7a1f17)}
+.pbtn:disabled{background:var(--soft);color:var(--mut);box-shadow:none;cursor:not-allowed}
+.sim{display:grid;gap:10px;width:100%;max-width:460px;text-align:start}
+.sim .btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+</style>
+<div id="emp" hidden>
+  <div class="eh"><div class="brand"><span class="lg" data-i="shield"></span><span><b id="eName"></b><small id="eId" style="opacity:.75"></small></span></div><button class="btn sm" data-out><span data-i="logout"></span>خروج</button></div>
+  <main id="emain"></main>
+</div>
+
+<div id="modal" hidden><div class="box" role="dialog" aria-modal="true" id="mbox"></div></div>
+<div id="toast" hidden role="status"></div>
+
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+</script>
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',clip:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',note:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',db:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',flask:'<path d="M9 3h6M10 3v6L4 20a1 1 0 0 0 1 1.5h14A1 1 0 0 0 20 20L14 9V3"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',dl:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',plus:'<path d="M12 5v14M5 12h14"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
+const icons=root=>root.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=ic(e.dataset.i);});
+const pad=n=>String(n).padStart(2,'0');
+const hm=d=>d?pad(d.getHours())+':'+pad(d.getMinutes()):'—';
+const keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const fromKey=(k,m=0)=>{const[y,mo,d]=k.split('-').map(Number);return new Date(y,mo-1,d,0,m)};
+const addDays=(k,n)=>{const d=fromKey(k);d.setDate(d.getDate()+n);return keyOf(d)};
+const mins=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
+const LOC='ar-u-ca-gregory-nu-latn';
+const fD=new Intl.DateTimeFormat(LOC,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const fS=new Intl.DateTimeFormat(LOC,{day:'numeric',month:'long'});
+const fDay=k=>fD.format(fromKey(k,720)), fShort=k=>fS.format(fromKey(k,720));
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const NOW=()=>new Date();
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hav(a,b,c,d){const R=6371000,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function offset(lat,lng,m,brg){return[lat+m*Math.cos(brg)/111320,lng+m*Math.sin(brg)/(111320*Math.cos(lat*Math.PI/180))]}
+function djb(s){let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(16).padStart(8,'0')}
+
+/* ---------- state ---------- */
+const S={role:null,user:null,settings:{lat:21.54321,lng:39.17283,radius:300,grace:10,early:60,retention:12},shifts:[{id:1,name:'الوردية الأولى',start:'06:00',end:'14:00'},{id:2,name:'الوردية الثانية',start:'14:00',end:'22:00'},{id:3,name:'الوردية الثالثة',start:'22:00',end:'06:00'}],locs:[],emps:[],att:[],obs:[],audit:[],dens:[],events:[],sos:[],hand:[],f:{},locSh:null,rp:{type:'daily'},dashSh:null};
+const TYPES=['مدخل رئيسي','مخرج','ممر','مطاعم','منطقة فعاليات','مدخل مواقف','أخرى'];
+const CATS=['تأخر عن الوردية','غياب دون إشعار','مغادرة موقع التمركز','الزي والمظهر','السلوك والتعامل','استخدام الجوال أثناء العمل','ملاحظة إيجابية','أخرى'];
+const FU={open:['مفتوحة','bad'],prog:['قيد المتابعة','warn'],closed:['مغلقة','ok']};
+const DEN=[['خفيفة','أقل من شخص/م²','ok'],['معتدلة','1–2 شخص/م²','ok'],['مزدحمة','2–3 شخص/م²','warn'],['كثيفة','3–5 شخص/م² · نظّم التدفق','bad'],['حرجة','أكثر من 5 · تدخل فوري','bad']];
+const EVCHK=[['cd','موافقة الدفاع المدني'],['co','التعاقد مع شركة تنظيم الحشود (فوق 5000 زائر)'],['in','خطة الدخول'],['ci','خطة التجول والتمركز'],['eg','خطة الخروج'],['em','خطة الطوارئ والإخلاء'],['br','إحاطة الموظفين قبل الفعالية'],['ev','تقييم ما بعد الفعالية']];
+const SOS=['إسعاف وحالة صحية','حريق أو دخان','شجار أو اعتداء','طفل تائه','اشتباه أمني','تدافع أو كثافة خطرة','أخرى'];
+const lastDen=id=>S.dens.filter(d=>d.loc===id&&NOW()-d.t<90*6e4).sort((a,b)=>b.t-a.t)[0];
+const ago=t=>{const m=Math.max(0,Math.round((NOW()-t)/6e4));return m<1?'الآن':m<60?`قبل ${m} د`:`قبل ${Math.round(m/60)} س`};
+const EST={active:['على رأس العمل','ok'],susp:['موقوف','warn'],ended:['منتهي العقد','plain']};
+const sh=id=>S.shifts.find(s=>s.id===id), loc=id=>S.locs.find(l=>l.id===id), emp=id=>S.emps.find(e=>e.id===id);
+function win(s,k){const a=fromKey(k,mins(s.start));let b=fromKey(k,mins(s.end));if(b<=a)b=new Date(b.getTime()+864e5);return{s:a,e:b}}
+function opKey(t){const k=keyOf(t);return t<win(S.shifts[0],k).s?addDays(k,-1):k}
+function curShift(t=NOW()){const k=opKey(t);return S.shifts.find(s=>{const w=win(s,k);return t>=w.s&&t<w.e})||null}
+const ovn=s=>mins(s.end)<=mins(s.start);
+const shTime=s=>`${s.start} – ${s.end}${ovn(s)?' (+1)':''}`;
+const active=()=>S.emps.filter(e=>e.st==='active');
+const reqOf=(shId,locId)=>S.locs.filter(l=>!locId||l.id===locId).reduce((a,l)=>a+(+l.req[shId]||0),0);
+function audit(who,act,det){const prev=S.audit.length?S.audit[S.audit.length-1].h:'0';const e={t:new Date(),who,act,det};e.h=djb(prev+JSON.stringify([e.t.getTime(),who,act,det]));S.audit.push(e)}
+
+/* ---------- demo data ---------- */
+function seed(){
+  const r=rng(20261216), pick=a=>a[Math.floor(r()*a.length)];
+  S.locs=[['البوابة الرئيسية الشمالية',0,[2,3,1]],['البوابة الغربية',0,[1,2,1]],['مخارج الطوارئ – الجهة الشرقية',1,[1,1,1]],['الممر المركزي – الدور الأرضي',2,[2,2,1]],['ممر الدور الأول',2,[1,2,1]],['منطقة المطاعم',3,[2,3,1]],['ساحة الفعاليات',4,[1,2,0]],['مدخل المواقف B1',5,[1,1,1]],['مدخل المواقف الخارجية',5,[1,1,1]]].map((x,i)=>({id:'L'+(i+1),name:x[0],type:TYPES[x[1]],cap:[600,300,150,400,350,800,1200,200,200][i],req:{1:x[2][0],2:x[2][1],3:x[2][2]}}));
+  const F=['محمد','أحمد','عبدالله','خالد','فهد','سعود','عمر','يوسف','ماجد','سلطان','تركي','نايف','بندر','حمد','إبراهيم','علي','حسن','وليد','مازن','ريان','زياد','هشام','رامي','فيصل','طلال','عادل','سامي','ناصر','مشعل','بدر'];
+  const M=['سالم','ناصر','علي','حمد','سعيد','عبدالرحمن','محمد','صالح','عبدالعزيز','حسين'];
+  const L=['القحطاني','الغامدي','الشهري','العتيبي','المالكي','الحارثي','الزهراني','السبيعي','الجهني','الدوسري','البلوي','الشمري','العنزي','الأحمدي','المطيري','الثقفي'];
+  const used=new Set(); let n=1001;
+  const mk=(shId,locId,st='active')=>{let nm;do{nm=pick(F)+' '+pick(M)+' '+pick(L)}while(used.has(nm));used.add(nm);
+    S.emps.push({id:'CM-'+(n++),name:nm,mob:'0555'+String(Math.floor(r()*1e6)).padStart(6,'0'),st,sh:shId,loc:locId})};
+  const short={'2-L7':1,'3-L6':1};
+  for(const s of S.shifts)for(const l of S.locs){const c=l.req[s.id]-(short[s.id+'-'+l.id]||0);for(let i=0;i<c;i++)mk(s.id,l.id)}
+  mk(2,'L1','susp');mk(1,'L4','ended');
+  const t=NOW(), today=opKey(t), G=S.settings; let aid=1;
+  const demoEmp=new Set(S.shifts.map(s=>active().find(e=>e.sh===s.id)?.id));
+  for(let d=-29;d<=0;d++){const k=addDays(today,d);
+    for(const e of active()){const s=sh(e.sh), w=win(s,k);
+      if(d===0&&demoEmp.has(e.id))continue;
+      if(r()>0.9)continue;
+      const lateP=r()<0.11, offs=lateP?11+Math.floor(r()*35):-15+Math.floor(r()*14);
+      const tin=new Date(w.s.getTime()+offs*6e4+Math.floor(r()*60)*1e3);
+      if(tin>t)continue;
+      const g=r(), geo=g<0.93?'ok':g<0.98?'out':'denied';
+      let lat=null,lng=null,dist=null,acc=null;
+      if(geo!=='denied'){const m=geo==='ok'?r()*G.radius*0.85:G.radius+120+r()*1200;[lat,lng]=offset(G.lat,G.lng,m,r()*Math.PI*2);dist=Math.round(hav(G.lat,G.lng,lat,lng));acc=Math.round(8+r()*30)}
+      const tout=new Date(w.e.getTime()+(-8+Math.floor(r()*20))*6e4);
+      const rec={id:'A'+(aid++),emp:e.id,k,sh:s.id,in:tin,out:tout<=t?tout:null,lat,lng,dist,acc,geo,lm:Math.max(0,Math.round((tin-w.s)/6e4)),src:'seed',rev:null};
+      rec.lt=rec.lm>G.grace;S.att.push(rec);
+    }}
+  S.att.sort((a,b)=>a.in-b.in);
+  audit('النظام','تهيئة','تحميل البيانات التجريبية للمراجعة');
+  for(const a of S.att.filter(a=>a.k===today)){S.audit.push({t:a.in,who:emp(a.emp).name,act:'تسجيل حضور',det:`${a.id} · ${geoTxt(a)[0]}`,h:''});if(a.out)S.audit.push({t:a.out,who:emp(a.emp).name,act:'تسجيل انصراف',det:a.id,h:''})}
+  S.audit.sort((a,b)=>a.t-b.t);rehash();
+  const O=[[2,'L1',0,'تأخر عن بدء الوردية 25 دقيقة دون إشعار مسبق.','تنبيه شفهي وتسجيل في الملف','closed'],[5,'L6',3,'لوحظ مغادرة الموقع لمدة تقارب 20 دقيقة وقت الذروة.','إشعار مكتوب لشركة إدارة الحشود','prog'],[1,'L7',6,'تنظيم ممتاز لطوابير الفعالية ومساعدة كبار السن.','شكر وتقدير','closed'],[3,'L4',5,'استخدام الجوال لفترات طويلة أثناء التمركز.','تنبيه مباشر','open'],[0,'L8',3,'عدم الالتزام بالزي (السترة العاكسة غير ملبوسة).','طلب تصحيح فوري','prog'],[8,'L2',1,'غياب دون إشعار عن الوردية الثانية.','مخاطبة المشرف في الشركة المتعاقدة','closed'],[0,'L3',2,'باب مخرج الطوارئ كان مغلقاً جزئياً بعربات تسوق، ولم يُبلَّغ عنه.','إزالة العائق وتدريب الموظف','open']];
+  O.forEach((o,i)=>{const e=active().filter(x=>x.loc===o[1])[0]||active()[i];const at=new Date(t.getTime()-o[0]*864e5-(2+i)*36e5);S.obs.push({id:'OB-'+(201+i),emp:e.id,at,loc:o[1],cat:CATS[o[2]],desc:o[3],photos:[],action:o[4],fu:o[5]})});
+  for(const e of S.emps)e.consent=demoEmp.has(e.id)?null:new Date(t.getTime()-(20+Math.floor(r()*60))*864e5);
+  const cs=curShift(t);if(cs){const lv=[2,1,1,2,3,4,2,1,2];S.locs.forEach((l,i)=>{const e=active().find(x=>x.sh===cs.id&&x.loc===l.id&&S.att.some(a=>a.emp===x.id&&a.k===today&&!a.out));if(!e||!+l.req[cs.id])return;S.dens.push({loc:l.id,lvl:lv[i],cnt:Math.round(l.cap*[.2,.4,.6,.85,.97][lv[i]-1]),t:new Date(t.getTime()-(4+i*7)*6e4),emp:e.id})})}
+  {const e=active().find(x=>x.loc==='L6'&&S.att.some(a=>a.emp===x.id&&a.k===today&&!a.out));if(e){S.sos.push({id:'SOS-1',emp:e.id,loc:'L6',type:'طفل تائه',t:new Date(t.getTime()-6*6e4),ack:null});S.audit.push({t:new Date(t.getTime()-6*6e4),who:e.name,act:'بلاغ طوارئ',det:'طفل تائه · منطقة المطاعم',h:''});S.audit.sort((a,b)=>a.t-b.t);rehash()}}
+  {const c1=S.shifts[0],w1=win(c1,today);if(t>=w1.e){S.hand.push({id:'HO-1',k:today,sh:1,to:2,t:new Date(w1.e.getTime()-5*6e4),by:'مسؤول الأمن – الوردية الأولى',text:'زحمة متوقعة عند منطقة المطاعم وقت الغداء امتدت حتى 2:30. باب مخرج الطوارئ الشرقي يحتاج متابعة الصيانة (يعلق أحياناً). موظفان غائبان بلا إشعار، تم إبلاغ الشركة.',sum:null,rec:null})}}
+  const ck=o=>Object.fromEntries(EVCHK.map(c=>[c[0],!!o[c[0]]]));
+  S.events.push({id:'EV-1',name:'مهرجان التسوق الشتوي',k:addDays(today,9),start:'16:00',end:'23:00',loc:'L7',exp:6500,extra:8,chk:ck({cd:1,in:1,ci:1}),note:'عروض ومسرح أطفال؛ ذروة متوقعة بعد صلاة العشاء.'});
+  S.events.push({id:'EV-2',name:'عرض أطفال – ساحة الفعاليات',k:addDays(today,2),start:'17:00',end:'21:00',loc:'L7',exp:1200,extra:3,chk:ck({cd:1,in:1,ci:1,eg:1,em:1}),note:''});
+  S.events.push({id:'EV-3',name:'افتتاح متجر في الدور الأول',k:addDays(today,-5),start:'18:00',end:'22:00',loc:'L5',exp:2500,extra:4,chk:ck({cd:1,in:1,ci:1,eg:1,em:1,br:1,ev:1}),note:'تم التقييم: تكدس بسيط عند السلالم الكهربائية.'});
+}
+function rehash(){let p='0';for(const e of S.audit){e.h=djb(p+JSON.stringify([e.t.getTime(),e.who,e.act,e.det]));p=e.h}}
+function geoTxt(a){if(a.geo==='ok')return['موقع متحقق','ok'];if(a.geo==='out')return['خارج النطاق','bad'];return['رُفض إذن الموقع','warn']}
+
+/* ---------- summaries ---------- */
+function stat(e,k,t=NOW()){const s=sh(e.sh),w=win(s,k),r=S.att.find(a=>a.emp===e.id&&a.k===k);
+  if(r)return{st:r.lt?'late':'present',r,w};
+  if(t<new Date(w.s.getTime()+S.settings.grace*6e4))return{st:'pending',w};
+  return{st:'absent',w}}
+function sum(k,shId=null,locId=null){const t=NOW(),o={req:0,sched:0,present:0,late:0,absent:0,pending:0,unv:0,on:0,list:[]};
+  for(const s of S.shifts){if(shId&&s.id!==shId)continue;o.req+=reqOf(s.id,locId)}
+  for(const e of active()){if(shId&&e.sh!==shId)continue;if(locId&&e.loc!==locId)continue;const x=stat(e,k,t);o.list.push({e,...x});o.sched++;
+    if(x.r){o.present++;if(x.r.lt)o.late++;if(x.r.geo!=='ok')o.unv++;if(!x.r.out)o.on++}else if(x.st==='absent')o.absent++;else o.pending++}
+  return o}
+const shState=(s,k,t=NOW())=>{const w=win(s,k);return t<w.s?['لم تبدأ','plain']:t>=w.e?['منتهية','plain']:['جارية الآن','ok']};
+
+/* ---------- ui primitives ---------- */
+function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
+function modal(html){const b=$('#mbox');b.innerHTML=html;icons(b);$('#modal').hidden=false;b.querySelector('input,select,textarea,button')?.focus()}
+function closeM(){$('#modal').hidden=true}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+const mh=(t,s='')=>`<div class="mh"><div><h2>${t}</h2>${s?`<p class="hint" style="margin-top:4px">${s}</p>`:''}</div><button class="btn sm" data-close aria-label="إغلاق"><span data-i="x"></span></button></div>`;
+const chip=(t,c='')=>`<span class="chip ${c}">${esc(t)}</span>`;
+const barRow=(label,sub,v,max,cls='')=>{const p=max?Math.min(100,v/max*100):0;return`<div class="row"><div><b>${esc(label)}</b>${sub?` <small>${sub}</small>`:''}</div><b class="num">${v} / ${max}</b><div class="bar ${cls}"><i style="width:${p}%"></i></div></div>`};
+const demoNote=t=>`<div class="demo"><span>${ic('flask')}</span><span>${t}</span></div>`;
+const opts=(arr,sel)=>arr.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(l)}</option>`).join('');
+const stTxt={present:['حاضر','ok'],late:['متأخر','warn'],absent:['غائب','bad'],pending:['لم يحن الوقت','plain']};
+
+/* ---------- views ---------- */
+const NAV=[['dashboard','لوحة المتابعة','grid'],['attendance','سجل الحضور','clip'],['employees','الموظفون','users'],['shifts','الورديات','clock'],['locations','المواقع والانتشار','pin'],['observations','الملاحظات والمخالفات','note'],['events','الفعاليات','cal'],['reports','التقارير','file'],['config','الإعدادات والتدقيق','sliders'],['readiness','جاهزية التشغيل','db']];
+const V={};
+
+V.dashboard=()=>{const t=NOW(),k=opKey(t),cs=curShift(t),a=sum(k);
+  const started=S.shifts.filter(s=>t>=win(s,k).s);const reqSoFar=started.reduce((x,s)=>x+reqOf(s.id),0);
+  const s1=win(S.shifts[0],k).s, mk=Math.min(100,Math.max(0,(t-s1)/864e5*100));
+  S.dashSh=S.dashSh||cs?.id||1;
+  const alerts=S.att.filter(r=>r.k===k&&(r.geo!=='ok'||r.lt)).sort((x,y)=>y.in-x.in);
+  const last7=[...Array(7)].map((_,i)=>addDays(k,i-6)).map(d=>{const o=sum(d);return{d,p:pct(o.present,o.present+o.absent),o}});
+  return`<div class="ph"><div><h1>لوحة المتابعة الأمنية</h1><p>اليوم التشغيلي ${fDay(k)}</p></div></div>
+  ${demoNote('نموذج أولي للمراجعة: جميع البيانات تجريبية وغير حقيقية، ولا يوجد ربط بقاعدة بيانات أو خادم. التحقق من الموقع يُحسب داخل المتصفح للعرض فقط ولا يُعتمد عليه تشغيلياً.')}
+  ${hoCard()}
+  <div class="kpis">
+    <div class="kpi"><span>القوة المطلوبة</span><b>${a.req}</b><small>للورديات الثلاث · ${reqSoFar} حتى الآن</small></div>
+    <div class="kpi ok"><span>الحاضرون</span><b>${a.present}</b><small>من ${a.sched} مجدولين</small></div>
+    <div class="kpi bad"><span>الغائبون</span><b>${a.absent}</b><small>بعد انتهاء فترة السماح</small></div>
+    <div class="kpi warn"><span>المتأخرون</span><b>${a.late}</b><small>أكثر من ${S.settings.grace} دقائق</small></div>
+    <div class="kpi"><span>موقع غير متحقق</span><b>${a.unv}</b><small>خارج النطاق أو رفض الإذن</small></div>
+    <div class="kpi"><span>على رأس العمل الآن</span><b>${a.on}</b><small>لم يسجلوا الانصراف</small></div>
+  </div>
+  <section class="card"><header><div><h2>اليوم التشغيلي</h2><p>يبدأ اليوم التشغيلي مع الوردية الأولى، وتُحتسب الوردية الليلية لليوم الذي بدأت فيه.</p></div></header>
+    <div class="tl">${S.shifts.map(s=>{const w=win(s,k),st=t>=w.e?'done':t>=w.s?'now':'';return`<div class="seg ${st}" style="width:${(w.e-w.s)/864e5*100}%">${esc(s.name)}</div>`}).join('')}<div class="mk" style="inset-inline-start:${mk}%"><span class="num">${hm(t)}</span></div></div>
+    <div class="g3">${S.shifts.map(s=>{const o=sum(k,s.id),st=shState(s,k,t),p=pct(o.present,o.req);return`<div class="sc"><div class="hd"><div><h3>${esc(s.name)}</h3><small class="hint num">${shTime(s)}</small></div>${chip(st[0],st[1])}</div>
+      <div class="mini"><div><span>مطلوب</span><b>${o.req}</b></div><div><span>حاضر</span><b>${o.present}</b></div><div><span>متأخر</span><b>${o.late}</b></div><div><span>غائب</span><b>${o.absent}</b></div></div>
+      <div class="row"><div class="bar ${p>=90?'ok':p>=70?'':'bad'}" style="grid-column:1/-1"><i style="width:${Math.min(100,p)}%"></i></div><small class="num">${p}%</small></div></div>`}).join('')}</div>
+  </section>
+  ${densCard()}
+  <div class="g2">
+    <section class="card"><header><div><h2>الحضور حسب الوردية</h2><p>المطلوب مقابل الحضور الفعلي لليوم التشغيلي</p></div></header>
+      <div class="rows">${S.shifts.map(s=>{const o=sum(k,s.id);return barRow(s.name,`متأخر ${o.late} · غائب ${o.absent}`,o.present,o.req,o.present>=o.req?'ok':'')}).join('')}</div></section>
+    <section class="card"><header><div><h2>العجز حسب الموقع</h2><p id="gapSub"></p></div><select id="dashSh" style="width:auto">${opts(S.shifts.map(s=>[s.id,s.name]),S.dashSh)}</select></header>
+      <div class="rows" id="gapRows"></div></section>
+  </div>
+  <div class="g2">
+    <section class="card"><header><div><h2>تنبيهات تحتاج مراجعة</h2><p>تأخر أو تحقق موقع غير مكتمل اليوم</p></div><a class="btn sm" href="#attendance">السجل الكامل</a></header>
+      <div class="list">${alerts.length?alerts.slice(0,7).map(r=>{const e=emp(r.emp),g=geoTxt(r);return`<button class="li" data-rec="${r.id}"><div><b>${esc(e.name)}</b><small>${esc(sh(r.sh).name)} · ${esc(loc(e.loc)?.name)} · دخول ${hm(r.in)}</small></div>${r.geo!=='ok'?chip(g[0],g[1]):''}${r.lt?chip('متأخر '+r.lm+' د','warn'):''}</button>`}).join(''):'<p class="empty">لا توجد تنبيهات اليوم</p>'}</div></section>
+    <section class="card"><header><div><h2>نسبة الحضور – آخر 7 أيام</h2><p>الحاضرون من المجدولين بعد انتهاء فترة السماح</p></div></header>
+      <div class="rows">${last7.map(x=>`<div class="row"><div><b>${fShort(x.d)}</b> <small>${x.o.absent} غياب</small></div><b class="num">${x.p}%</b><div class="bar ${x.p>=90?'ok':x.p>=80?'warn':'bad'}"><i style="width:${x.p}%"></i></div></div>`).join('')}</div></section>
+  </div>`};
+const capPct=(l,d)=>d&&d.cnt&&l.cap?Math.round(d.cnt/l.cap*100):null;
+function hoSummary(k,shId){const o=sum(k,shId);return{abs:o.absent,late:o.late,sos:S.sos.filter(x=>!x.ack).length,dens:S.locs.filter(l=>{const d=lastDen(l.id);return d&&(d.lvl>=4||capPct(l,d)>=80)}).length,obs:S.obs.filter(x=>x.fu!=='closed').length}}
+const hoChips=m=>m?[[`غياب ${m.abs}`,m.abs?'bad':'plain'],[`تأخير ${m.late}`,m.late?'warn':'plain'],[`طوارئ مفتوحة ${m.sos}`,m.sos?'bad':'plain'],[`مواقع مزدحمة ${m.dens}`,m.dens?'warn':'plain'],[`ملاحظات مفتوحة ${m.obs}`,'plain']].map(c=>chip(c[0],c[1])).join(' '):'';
+function hoItem(h){return`<div class="li" style="cursor:default;align-items:flex-start;flex-wrap:wrap"><div style="min-width:min(100%,280px)"><b>${esc(sh(h.sh).name)} ← ${esc(sh(h.to).name)}</b><small>${fShort(h.k)} · <span class="num">${hm(h.t)}</span> · ${esc(h.by)}</small><p style="margin-top:6px">${esc(h.text)}</p>${h.sum?`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${hoChips(h.sum)}</div>`:''}</div>${h.rec?chip('استُلم '+hm(h.rec),'ok'):`<button class="btn sm pri" data-hrec="${h.id}">استلام الوردية</button>`}</div>`}
+function hoCard(){const cs=curShift();if(!cs)return'';const h=S.hand.filter(x=>x.to===cs.id&&x.k>=addDays(opKey(NOW()),-1)&&!x.rec).slice(-1)[0];if(!h)return'';
+  return`<section class="card" style="border-color:var(--navy2)"><header><div><h2>ملاحظات تسليم الوردية</h2><p>من ${esc(sh(h.sh).name)} إلى ${esc(sh(h.to).name)} — بانتظار الاستلام</p></div><a class="btn sm" href="#shifts">كل التسليمات</a></header><div class="list">${hoItem(h)}</div></section>`}
+function sosBanner(){const o=S.sos.filter(x=>!x.ack).sort((a,b)=>b.t-a.t);if(!o.length)return'';
+  return`<section id="sosb" role="alert"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="color:var(--bad);margin-inline-end:auto">بلاغات طوارئ مفتوحة (${o.length})</h2><span class="hint">تجريبي — غير مربوط بالجهات الرسمية</span></div>
+  <div class="list">${o.map(x=>`<div class="li"><div><b>${esc(x.type)}</b><small>${esc(loc(x.loc)?.name||'')} · ${esc(emp(x.emp)?.name||'')} · <span class="num">${hm(x.t)}</span> (${ago(x.t)})</small></div><button class="btn sm pri" data-ack="${x.id}">استلام البلاغ</button></div>`).join('')}</div></section>`}
+function densCard(){const items=S.locs.map(l=>({l,d:lastDen(l.id)}));const hi=items.filter(x=>x.d&&(x.d.lvl>=4||capPct(x.l,x.d)>=80)).length;
+  return`<section class="card"><header><div><h2>الكثافة الآن حسب الموقع</h2><p>آخر بلاغ من موظفي الحشود خلال 90 دقيقة · المستويات والأعداد تقديرية · تنبيه عند 80% من السعة القصوى</p></div>${hi?chip(`تنبيه: ${hi} موقع بكثافة عالية`,'bad'):chip('لا توجد كثافة عالية','ok')}</header>
+  <div class="dens">${items.map(({l,d})=>{const c=d?DEN[d.lvl-1][2]:'',cp=capPct(l,d),alarm=d&&(d.lvl>=4||cp>=80);return`<div class="dn" style="${alarm?'border-color:var(--bad);background:var(--badb)':''}"><b>${esc(l.name)}</b>${d?`<div class="lv">${DEN.map((_,i)=>`<i style="${i<d.lvl?`background:var(--${c});border-color:transparent`:''}"></i>`).join('')}</div><span style="color:var(--${c});font-weight:600">مستوى ${d.lvl} · ${DEN[d.lvl-1][0]}</span>${cp!=null?`<small class="num" style="font-weight:600;color:${cp>=80?'var(--bad)':'var(--mut)'}">${d.cnt} / ${l.cap} شخص · ${cp}% من السعة${cp>=80?' — قارب الامتلاء':''}</small>`:`<small class="hint">السعة القصوى ${l.cap||'—'} شخص</small>`}<small class="hint">${ago(d.t)} · ${esc(emp(d.emp)?.name||'')}</small>`:`<small class="hint">لا يوجد بلاغ حديث · السعة ${l.cap||'—'} شخص</small>`}</div>`}).join('')}</div>
+  <p class="hint" style="margin-top:10px">${DEN.map((d,i)=>`${i+1}: ${d[1]}`).join(' · ')}</p></section>`}
+function gapRows(){const k=opKey(NOW()),s=sh(+S.dashSh),started=NOW()>=win(s,k).s;let short=0;
+  const h=S.locs.map(l=>{const need=+l.req[s.id]||0;if(!need)return'';const asg=active().filter(e=>e.sh===s.id&&e.loc===l.id).length;const pres=S.att.filter(a=>a.k===k&&a.sh===s.id&&emp(a.emp).loc===l.id).length;const gap=Math.max(0,need-(started?pres:asg));if(gap)short++;
+    return`<div class="row"><div><b>${esc(l.name)}</b> <small>مُعيَّن ${asg}${gap?` · <span style="color:var(--bad)">عجز ${gap}</span>`:''}</small></div><b class="num">${started?pres:'—'} / ${need}</b><div class="bar ${!started?'':pres>=need?'ok':'bad'}"><i style="width:${started?Math.min(100,pres/need*100):0}%"></i></div></div>`}).join('');
+  $('#gapRows').innerHTML=h;$('#gapSub').textContent=started?`${short} مواقع بها عجز في التغطية`:`الوردية لم تبدأ — ${short} مواقع بها عجز في التعيين`}
+
+V.attendance=()=>{const f=S.f;f.k=f.k||opKey(NOW());
+  return`<div class="ph"><div><h1>سجل الحضور والانصراف</h1><p>سجل غير قابل للتعديل؛ يمكن للأمن المراجعة وإضافة ملاحظة فقط.</p></div></div>
+  <section class="card"><div class="flt">
+    <label>التاريخ<input type="date" id="fk" value="${f.k}"></label>
+    <label>الوردية<select id="fsh"><option value="">كل الورديات</option>${opts(S.shifts.map(s=>[s.id,s.name]),f.sh)}</select></label>
+    <label>الحالة<select id="fst"><option value="">الكل</option>${opts([['present','حاضر في الوقت'],['late','متأخر'],['absent','غائب'],['out','خارج النطاق'],['denied','رفض إذن الموقع'],['on','على رأس العمل']],f.st)}</select></label>
+    <label>بحث<input id="fq" placeholder="الاسم أو الرقم الوظيفي" value="${esc(f.q||'')}"></label>
+  </div></section>
+  <section class="card" style="padding:0"><div id="attT"></div></section>`};
+function attTable(){const f=S.f,t=NOW();let rows=[];
+  for(const e of active()){if(f.sh&&e.sh!==+f.sh)continue;const x=stat(e,f.k,t);if(x.st==='pending'&&!x.r)continue;rows.push({e,...x})}
+  for(const r of S.att.filter(a=>a.k===f.k&&!rows.some(x=>x.r===a))){const e=emp(r.emp);if(!f.sh||r.sh===+f.sh)rows.push({e,st:r.lt?'late':'present',r})}
+  const q=(f.q||'').trim();
+  rows=rows.filter(x=>{if(q&&!x.e.name.includes(q)&&!x.e.id.includes(q))return false;const s=f.st;if(!s)return true;
+    if(s==='present')return x.st==='present';if(s==='late')return x.st==='late';if(s==='absent')return x.st==='absent';if(s==='out')return x.r?.geo==='out';if(s==='denied')return x.r?.geo==='denied';if(s==='on')return x.r&&!x.r.out;});
+  rows.sort((a,b)=>(a.r?.in||9e15)-(b.r?.in||9e15));
+  $('#attT').innerHTML=rows.length?`<div class="scroll"><table class="tbl stack"><thead><tr><th>الموظف</th><th>الوردية</th><th>الموقع</th><th>الدخول</th><th>الانصراف</th><th>التحقق من الموقع</th><th>الحالة</th></tr></thead><tbody>${rows.map(x=>{const g=x.r?geoTxt(x.r):null,s=stTxt[x.st];return`<tr ${x.r?`data-rec="${x.r.id}"`:`data-emp="${x.e.id}"`}><td><b>${esc(x.e.name)}</b><small class="num">${esc(x.e.id)}</small></td><td>${esc(sh(x.r?.sh||x.e.sh).name)}</td><td>${esc(loc(x.e.loc)?.name)}</td><td class="num">${x.r?hm(x.r.in):'—'}</td><td class="num">${x.r?.out?hm(x.r.out):x.r?'على رأس العمل':'—'}</td><td>${g?chip(g[0],g[1]):'—'}${x.r?.rev?' '+chip('روجع','info'):''}</td><td>${chip(s[0]+(x.st==='late'?` ${x.r.lm} د`:''),s[1])}</td></tr>`}).join('')}</tbody></table></div><p class="hint" style="padding:10px 14px">${rows.length} سجل</p>`:'<p class="empty">لا توجد سجلات مطابقة</p>'}
+
+function geoSvg(pts,size=220){const G=S.settings,R=70,sc=R/G.radius,cos=Math.cos(G.lat*Math.PI/180);
+  const dots=pts.map(p=>{let dx=(p.lng-G.lng)*111320*cos*sc,dy=-(p.lat-G.lat)*111320*sc;const m=Math.hypot(dx,dy),cap=104;if(m>cap){dx=dx/m*cap;dy=dy/m*cap}return`<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="${p.big?7:4.5}" fill="${p.ok?'var(--ok)':'var(--bad)'}" stroke="var(--card)" stroke-width="2"/>`}).join('');
+  return`<svg viewBox="-115 -115 230 230" width="${size}" height="${size}" role="img" aria-label="النطاق الجغرافي المعتمد"><rect x="-115" y="-115" width="230" height="230" rx="14" fill="var(--soft)"/><circle r="${R}" fill="color-mix(in srgb,var(--navy2) 12%,transparent)" stroke="var(--navy2)" stroke-dasharray="5 5"/><path d="M-6 0h12M0-6v12" stroke="var(--navy2)"/><text y="-${R+6}" text-anchor="middle" font-size="11" fill="var(--mut)">${G.radius} م</text><text x="0" y="-100" text-anchor="middle" font-size="11" fill="var(--mut)">ش</text>${dots}</svg>`}
+function recModal(id){const r=S.att.find(a=>a.id===id),e=emp(r.emp),g=geoTxt(r),s=sh(r.sh);
+  modal(`${mh(esc(e.name),`${esc(e.id)} · ${esc(s.name)} · ${fDay(r.k)}`)}
+  <div class="g2" style="gap:16px;align-items:start"><dl class="dl">
+    <dt>رقم السجل</dt><dd class="num">${r.id}</dd><dt>وقت الدخول</dt><dd class="num">${hm(r.in)}${r.lt?` · متأخر ${r.lm} دقيقة`:''}</dd>
+    <dt>وقت الانصراف</dt><dd class="num">${r.out?hm(r.out):'لم يسجل بعد'}</dd><dt>الموقع التشغيلي</dt><dd>${esc(loc(e.loc)?.name)}</dd>
+    <dt>التحقق</dt><dd>${chip(g[0],g[1])}</dd>${r.geo!=='denied'?`<dt>الإحداثيات</dt><dd class="num">${r.lat.toFixed(5)}, ${r.lng.toFixed(5)}</dd><dt>المسافة عن المركز</dt><dd class="num">${r.dist} م (دقة ±${r.acc} م)</dd>`:'<dt>الإحداثيات</dt><dd>غير متوفرة — رفض الموظف إذن الموقع</dd>'}
+    <dt>المصدر</dt><dd>${r.src==='seed'?'بيانات تجريبية':'تسجيل من واجهة الموظف (محاكاة)'}</dd>
+    ${r.rev?`<dt>المراجعة</dt><dd>${esc(r.rev.res)} · ${hm(r.rev.t)}</dd>`:''}
+  </dl><div style="display:grid;place-items:center">${geoSvg(r.geo==='denied'?[]:[{lat:r.lat,lng:r.lng,ok:r.geo==='ok',big:1}])}</div></div>
+  <p class="hint" style="margin-top:12px">الوقت والإحداثيات غير قابلة للتعديل من أي طرف. في النسخة التشغيلية يُختم الوقت من الخادم ويُتحقق من الموقع على الخادم.</p>
+  <div class="acts">${r.rev?'':`<button class="btn pri" data-rv="${r.id}">اعتماد بعد المراجعة</button>`}<button class="btn" data-obsfor="${e.id}">تسجيل ملاحظة</button><button class="btn" data-close>إغلاق</button></div>`)}
+
+V.employees=()=>`<div class="ph"><div><h1>الموظفون</h1><p>موظفو شركة إدارة الحشود المؤقتون — أسماء وأرقام وهمية</p></div><button class="btn pri" id="addEmp"><span data-i="plus"></span>إضافة موظف</button></div>
+  <section class="card"><div class="flt"><label>بحث<input id="eq" placeholder="الاسم أو الرقم الوظيفي أو الجوال" value="${esc(S.f.eq||'')}"></label><label>الوردية<select id="esh"><option value="">الكل</option>${opts(S.shifts.map(s=>[s.id,s.name]),S.f.esh)}</select></label><label>حالة التوظيف<select id="est"><option value="">الكل</option>${opts(Object.entries(EST).map(([k,v])=>[k,v[0]]),S.f.est)}</select></label></div></section>
+  <section class="card" style="padding:0"><div id="empT"></div></section>`;
+function rate30(e){const k=opKey(NOW());let d=0,p=0;for(let i=0;i<30;i++){const x=stat(e,addDays(k,-i));if(x.st==='pending')continue;d++;if(x.r)p++}return pct(p,d)}
+function empTable(){const q=(S.f.eq||'').trim();const rows=S.emps.filter(e=>(!q||e.name.includes(q)||e.id.includes(q)||e.mob.includes(q))&&(!S.f.esh||e.sh===+S.f.esh)&&(!S.f.est||e.st===S.f.est));
+  $('#empT').innerHTML=rows.length?`<div class="scroll"><table class="tbl stack"><thead><tr><th>الاسم</th><th>الرقم الوظيفي</th><th>الجوال</th><th>حالة التوظيف</th><th>الوردية</th><th>الموقع</th><th>الالتزام 30 يوماً</th></tr></thead><tbody>${rows.map(e=>{const r=e.st==='active'?rate30(e):null;return`<tr data-emp="${e.id}"><td><b>${esc(e.name)}</b></td><td class="num">${esc(e.id)}</td><td class="num">${esc(e.mob)}</td><td>${chip(EST[e.st][0],EST[e.st][1])}</td><td>${esc(sh(e.sh)?.name)}</td><td>${esc(loc(e.loc)?.name||'—')}</td><td>${r==null?'—':`<span class="num" style="color:${r>=90?'var(--ok)':r>=80?'var(--warn)':'var(--bad)'};font-weight:600">${r}%</span>`}</td></tr>`}).join('')}</tbody></table></div><p class="hint" style="padding:10px 14px">${rows.length} موظف</p>`:'<p class="empty">لا يوجد موظفون مطابقون</p>'}
+function empModal(id){const e=emp(id),recs=S.att.filter(a=>a.emp===id).sort((a,b)=>b.in-a.in),ob=S.obs.filter(o=>o.emp===id);const r=e.st==='active'?rate30(e):0;const late=recs.filter(a=>a.lt&&a.in>NOW()-30*864e5).length;
+  modal(`${mh(esc(e.name),`${esc(e.id)} · ${chip(EST[e.st][0],EST[e.st][1])}`)}
+  <div class="mini" style="margin-bottom:14px"><div><span>الالتزام</span><b>${r}%</b></div><div><span>حضور (30 يوماً)</span><b>${recs.filter(a=>a.in>NOW()-30*864e5).length}</b></div><div><span>تأخير</span><b>${late}</b></div><div><span>ملاحظات</span><b>${ob.length}</b></div></div>
+  <dl class="dl"><dt>الجوال</dt><dd class="num">${esc(e.mob)}</dd><dt>الوردية</dt><dd>${esc(sh(e.sh).name)} <span class="hint num">${shTime(sh(e.sh))}</span></dd><dt>الموقع التشغيلي</dt><dd>${esc(loc(e.loc)?.name||'—')}</dd><dt>إقرار حماية البيانات</dt><dd>${e.consent?'موافق · '+fShort(keyOf(e.consent)):e.consent===false?chip('رفض مشاركة الموقع','warn'):chip('لم يوقّع بعد','plain')}</dd></dl>
+  <h3 style="margin:16px 0 8px">سجل الحضور</h3>
+  <div class="tw"><table class="tbl"><thead><tr><th>التاريخ</th><th>دخول</th><th>انصراف</th><th>الموقع</th></tr></thead><tbody>${recs.slice(0,12).map(a=>`<tr data-rec="${a.id}"><td>${fShort(a.k)}</td><td class="num">${hm(a.in)}${a.lt?' ⁺':''}</td><td class="num">${a.out?hm(a.out):'—'}</td><td>${chip(...geoTxt(a))}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">لا توجد سجلات</td></tr>'}</tbody></table></div>
+  <div class="acts"><button class="btn pri" data-editemp="${e.id}">تعديل البيانات</button><button class="btn" data-obsfor="${e.id}">تسجيل ملاحظة</button><button class="btn" data-close>إغلاق</button></div>`)}
+function empForm(id){const e=id?emp(id):{id:'',name:'',mob:'',st:'active',sh:1,loc:S.locs[0].id};
+  modal(`${mh(id?'تعديل بيانات موظف':'إضافة موظف','استخدم بيانات تجريبية فقط في هذا النموذج')}
+  <form id="empF" class="fg" novalidate data-id="${esc(id||'')}">
+    <label class="f">الاسم الكامل<input id="ef_n" value="${esc(e.name)}" required></label>
+    <label class="f">الرقم الوظيفي<input id="ef_i" value="${esc(e.id)}" ${id?'readonly':''} placeholder="CM-2001" required></label>
+    <label class="f">رقم الجوال<input id="ef_m" value="${esc(e.mob)}" inputmode="tel" placeholder="05XXXXXXXX"></label>
+    <label class="f">حالة التوظيف<select id="ef_s">${opts(Object.entries(EST).map(([k,v])=>[k,v[0]]),e.st)}</select></label>
+    <label class="f">الوردية<select id="ef_h">${opts(S.shifts.map(s=>[s.id,s.name]),e.sh)}</select></label>
+    <label class="f">الموقع التشغيلي<select id="ef_l">${opts(S.locs.map(l=>[l.id,l.name]),e.loc)}</select></label>
+    <p id="ef_err" class="hint" style="color:var(--bad);grid-column:1/-1"></p>
+    <div class="acts" style="grid-column:1/-1;margin:0"><button class="btn pri" type="submit">حفظ</button><button class="btn" type="button" data-close>إلغاء</button></div>
+  </form>`)}
+
+V.shifts=()=>{const k=opKey(NOW()),cs=curShift();return`<div class="ph"><div><h1>الورديات الثلاث</h1><p>تحديد الأوقات وتعيين الموظفين ومتابعة الحضور لكل وردية. الوردية التي تنتهي بعد منتصف الليل تُحتسب لليوم الذي بدأت فيه.</p></div></div>
+  <section class="card"><header><div><h2>تسليم واستلام الوردية</h2><p>${cs?`يكتب مسؤول ${esc(cs.name)} ملاحظاته قبل نهايتها، فيراها مسؤول ${esc(sh(cs.id%3+1).name)} أول ما يبدأ. يُرفق ملخص الوردية تلقائياً.`:'لا توجد وردية جارية الآن'}</p></div></header>
+    ${cs?`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${hoChips(hoSummary(k,cs.id))}</div><label class="f">ملاحظات التسليم<textarea id="hoT" placeholder="مثال: زحمة عند المدخل الشمالي بعد العشاء، موظف غادر مبكراً بإذن، عطل في بوابة المواقف…"></textarea></label><p id="ho_err" class="hint" style="color:var(--bad)"></p><div class="acts" style="margin-top:6px"><button class="btn pri" id="hoSave">تسليم إلى ${esc(sh(cs.id%3+1).name)}</button></div>`:''}
+    <h3 style="margin:18px 0 6px">آخر التسليمات</h3><div class="list">${[...S.hand].reverse().slice(0,6).map(hoItem).join('')||'<p class="hint">لا توجد تسليمات بعد</p>'}</div></section>
+  <div class="g3">${S.shifts.map(s=>{const o=sum(k,s.id),st=shState(s,k),list=active().filter(e=>e.sh===s.id);return`<section class="card" style="display:grid;gap:14px;align-content:start">
+    <div class="sc" style="border:0;padding:0"><div class="hd"><div><h2>${esc(s.name)}</h2><small class="hint">${ovn(s)?'وردية ليلية تمتد لليوم التالي':'ضمن اليوم نفسه'}</small></div>${chip(st[0],st[1])}</div></div>
+    <div class="fg" style="grid-template-columns:1fr 1fr"><label class="f">البداية<input type="time" id="ss${s.id}" value="${s.start}"></label><label class="f">النهاية<input type="time" id="se${s.id}" value="${s.end}"></label></div>
+    <button class="btn" data-saveshift="${s.id}">حفظ الأوقات</button>
+    <div class="mini"><div><span>مطلوب</span><b>${o.req}</b></div><div><span>مُعيَّن</span><b>${list.length}</b></div><div><span>حاضر</span><b>${o.present}</b></div><div><span>غائب</span><b>${o.absent}</b></div></div>
+    <details><summary style="cursor:pointer;font-weight:600;min-height:32px">الموظفون المعيَّنون (${list.length})</summary><div class="list" style="margin-top:8px">${list.map(e=>`<div class="li" style="cursor:default"><div><b>${esc(e.name)}</b><small>${esc(loc(e.loc)?.name)}</small></div><select data-mvsh="${e.id}" aria-label="نقل إلى وردية" style="width:auto;min-height:38px;font-size:14px">${opts(S.shifts.map(x=>[x.id,x.name]),s.id)}</select></div>`).join('')}</div></details>
+  </section>`}).join('')}</div>`};
+
+V.locations=()=>{S.locSh=S.locSh||curShift()?.id||1;const k=opKey(NOW()),s=sh(S.locSh),started=NOW()>=win(s,k).s;
+  const tot=reqOf(s.id),asg=active().filter(e=>e.sh===s.id).length,pres=S.att.filter(a=>a.k===k&&a.sh===s.id).length;
+  return`<div class="ph"><div><h1>المواقع والانتشار</h1><p>تعيين الموظفين على المواقع التشغيلية ومقارنة الاحتياج بالحضور الفعلي</p></div><button class="btn pri" id="addLoc"><span data-i="plus"></span>إضافة موقع</button></div>
+  <div class="ph"><div class="tabs" role="group" aria-label="الوردية">${S.shifts.map(x=>`<button aria-pressed="${x.id===s.id}" data-locsh="${x.id}">${esc(x.name)}</button>`).join('')}</div><span class="hint">مطلوب <b class="num">${tot}</b> · مُعيَّن <b class="num">${asg}</b> · حاضر <b class="num">${started?pres:'—'}</b></span></div>
+  <div class="g3">${S.locs.map(l=>{const need=+l.req[s.id]||0,emps=active().filter(e=>e.sh===s.id&&e.loc===l.id),p=S.att.filter(a=>a.k===k&&a.sh===s.id&&emp(a.emp).loc===l.id),pIds=new Set(p.map(a=>a.emp)),others=active().filter(e=>e.sh===s.id&&e.loc!==l.id);
+    const cls=!started?'':p.length>=need?'ok':'bad';return`<section class="card" style="display:grid;gap:12px;align-content:start">
+    <div class="sc" style="border:0;padding:0"><div class="hd"><div><h3>${esc(l.name)}</h3><small class="hint">${esc(l.type)}</small></div>${emps.length<need?chip('عجز تعيين '+(need-emps.length),'bad'):started&&p.length<need?chip('عجز حضور '+(need-p.length),'warn'):need?chip('مغطى','ok'):chip('غير مطلوب','plain')}</div></div>
+    <div style="display:flex;gap:10px;align-items:end"><label class="f" style="flex:1">الاحتياج لهذه الوردية<input type="number" min="0" max="50" value="${need}" data-req="${l.id}"></label><label class="f" style="flex:1">السعة القصوى (شخص)<input type="number" min="0" value="${l.cap||0}" data-cap="${l.id}"></label><div style="text-align:center;padding-bottom:6px"><span class="hint">حاضر</span><div class="big" style="font-size:28px">${started?p.length:'—'}</div></div></div>
+    <div class="bar ${cls}"><i style="width:${need&&started?Math.min(100,p.length/need*100):0}%"></i></div>
+    <div class="list">${emps.map(e=>`<div class="li" style="cursor:default;min-height:44px"><div><b style="font-weight:500">${esc(e.name)}</b></div>${started?(pIds.has(e.id)?chip('حاضر','ok'):chip('غير حاضر','bad')):''}</div>`).join('')||'<p class="hint">لا يوجد موظفون معيَّنون</p>'}</div>
+    ${others.length?`<select data-assign="${l.id}" aria-label="تعيين موظف"><option value="">+ تعيين موظف من موقع آخر…</option>${opts(others.map(e=>[e.id,e.name+' — '+(loc(e.loc)?.name||'')]),'')}</select>`:''}
+  </section>`}).join('')}</div>`};
+function locForm(){modal(`${mh('إضافة موقع تشغيلي')}<form id="locF" class="fg" novalidate>
+  <label class="f" style="grid-column:1/-1">اسم الموقع<input id="lf_n" required placeholder="مثال: بوابة الفندق"></label>
+  <label class="f">السعة القصوى (شخص)<input type="number" min="0" value="300" id="lf_cap"></label>
+  <label class="f">النوع<select id="lf_t">${opts(TYPES.map(t=>[t,t]),TYPES[0])}</select></label>
+  ${S.shifts.map(s=>`<label class="f">احتياج ${esc(s.name)}<input type="number" min="0" value="1" id="lf_${s.id}"></label>`).join('')}
+  <p id="lf_err" class="hint" style="color:var(--bad);grid-column:1/-1"></p>
+  <div class="acts" style="grid-column:1/-1;margin:0"><button class="btn pri" type="submit">إضافة</button><button class="btn" type="button" data-close>إلغاء</button></div></form>`)}
+
+V.observations=()=>{const f=S.f;const rows=S.obs.filter(o=>(!f.ofu||o.fu===f.ofu)&&(!f.oc||o.cat===f.oc)).sort((a,b)=>b.at-a.at);
+  const cnt=k=>S.obs.filter(o=>o.fu===k).length;
+  return`<div class="ph"><div><h1>الملاحظات والمخالفات</h1><p>تسجيل ومتابعة ملاحظات الأمن على موظفي إدارة الحشود</p></div><button class="btn pri" data-obsfor=""><span data-i="plus"></span>ملاحظة جديدة</button></div>
+  <div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="kpi bad"><span>مفتوحة</span><b>${cnt('open')}</b></div><div class="kpi warn"><span>قيد المتابعة</span><b>${cnt('prog')}</b></div><div class="kpi ok"><span>مغلقة</span><b>${cnt('closed')}</b></div></div>
+  <section class="card"><div class="flt"><label>حالة المتابعة<select id="ofu"><option value="">الكل</option>${opts(Object.entries(FU).map(([k,v])=>[k,v[0]]),f.ofu)}</select></label><label>التصنيف<select id="oc"><option value="">الكل</option>${opts(CATS.map(c=>[c,c]),f.oc)}</select></label></div></section>
+  <div class="g2">${rows.map(o=>{const e=emp(o.emp);return`<section class="card" style="display:grid;gap:10px;align-content:start">
+    <div class="sc" style="border:0;padding:0"><div class="hd"><div><h3>${esc(e?.name)}</h3><small class="hint"><span class="num">${esc(o.id)}</span> · ${fShort(keyOf(o.at))} <span class="num">${hm(o.at)}</span> · ${esc(loc(o.loc)?.name)}</small></div>${chip(o.cat,o.cat==='ملاحظة إيجابية'?'ok':'info')}</div></div>
+    <p>${esc(o.desc)}</p>${o.photos.length?`<div class="thumbs">${o.photos.map(u=>`<img src="${esc(u)}" alt="صورة مرفقة">`).join('')}</div>`:''}
+    <dl class="dl"><dt>الإجراء المتخذ</dt><dd>${esc(o.action||'—')}</dd></dl>
+    <label class="f" style="font-size:13px;color:var(--mut)">حالة المتابعة<select data-fu="${o.id}">${opts(Object.entries(FU).map(([k,v])=>[k,v[0]]),o.fu)}</select></label>
+  </section>`}).join('')||'<p class="empty card">لا توجد ملاحظات مطابقة</p>'}</div>`};
+let photoUrls=[];
+function obsForm(eid){photoUrls=[];const now=NOW();const e=eid?emp(eid):null;const v=`${keyOf(now)}T${hm(now)}`;
+  modal(`${mh('تسجيل ملاحظة أو مخالفة','تُحفظ مع اسم مسجّلها ووقت التسجيل في سجل التدقيق')}<form id="obsF" class="fg" novalidate>
+  <label class="f">الموظف<select id="of_e"><option value="">اختر…</option>${opts(active().map(x=>[x.id,x.name+' · '+x.id]),eid||'')}</select></label>
+  <label class="f">التاريخ والوقت<input type="datetime-local" id="of_t" value="${v}"></label>
+  <label class="f">الموقع<select id="of_l">${opts(S.locs.map(l=>[l.id,l.name]),e?.loc||S.locs[0].id)}</select></label>
+  <label class="f">التصنيف<select id="of_c">${opts(CATS.map(c=>[c,c]),CATS[0])}</select></label>
+  <label class="f" style="grid-column:1/-1">الوصف<textarea id="of_d" required></textarea></label>
+  <label class="f" style="grid-column:1/-1">صور داعمة<input type="file" id="of_p" accept="image/*" multiple><span class="hint">تبقى الصور في هذا المتصفح فقط خلال الجلسة.</span><div class="thumbs" id="of_pv"></div></label>
+  <label class="f">الإجراء المتخذ<input id="of_a"></label>
+  <label class="f">حالة المتابعة<select id="of_f">${opts(Object.entries(FU).map(([k,v])=>[k,v[0]]),'open')}</select></label>
+  <p id="of_err" class="hint" style="color:var(--bad);grid-column:1/-1"></p>
+  <div class="acts" style="grid-column:1/-1;margin:0"><button class="btn pri" type="submit">حفظ الملاحظة</button><button class="btn" type="button" data-close>إلغاء</button></div></form>`)}
+
+V.events=()=>{const k0=opKey(NOW());const list=[...S.events].sort((a,b)=>(a.k<k0)-(b.k<k0)||(a.k<b.k?-1:1));
+  return`<div class="ph"><div><h1>الفعاليات</h1><p>تجهيز الفعاليات ذات الحضور الكبير ومتابعة اشتراطاتها ومراحلها</p></div><button class="btn pri" id="addEv"><span data-i="plus"></span>فعالية جديدة</button></div>
+  ${demoNote('اشتراط التعاقد مع شركة تنظيم حشود فوق 5000 زائر مأخوذ من مشروع اشتراطات طرحته وزارة البلديات للعموم، ومراحل الدخول والتجول والخروج من المعيار الدولي ISO 22353. تحقّق من النسخ المعتمدة قبل الاعتماد عليها.')}
+  <div class="g2">${list.map(ev=>{const need=EVCHK.filter(c=>c[0]!=='co'||ev.exp>5000),done=need.filter(c=>ev.chk[c[0]]).length,p=pct(done,need.length),past=ev.k<k0,today=ev.k===k0;
+    return`<section class="card" style="display:grid;gap:12px;align-content:start;${past?'opacity:.8':''}"><div class="sc" style="border:0;padding:0"><div class="hd"><div><h3>${esc(ev.name)}</h3><small class="hint">${fDay(ev.k)} · <span class="num">${esc(ev.start)} – ${esc(ev.end)}</span> · ${esc(loc(ev.loc)?.name||'')}</small></div>${past?chip('منتهية','plain'):today?chip('اليوم','ok'):chip('قادمة','info')}</div></div>
+    <div class="mini" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><span>الحضور المتوقع</span><b>${ev.exp.toLocaleString('en')}</b></div><div><span>موظفون إضافيون</span><b>${ev.extra}</b></div><div><span>الجاهزية</span><b>${p}%</b></div></div>
+    <div class="bar ${p===100?'ok':p>=60?'warn':'bad'}"><i style="width:${p}%"></i></div>
+    ${ev.exp>5000?chip('يلزم التعاقد مع شركة تنظيم حشود','info'):''}
+    <div>${need.map(c=>`<label class="ck"><input type="checkbox" data-evchk="${ev.id}:${c[0]}" ${ev.chk[c[0]]?'checked':''}>${esc(c[1])}</label>`).join('')}</div>
+    ${ev.note?`<p class="hint">${esc(ev.note)}</p>`:''}</section>`}).join('')||'<p class="empty card">لا توجد فعاليات</p>'}</div>`};
+function evForm(){const k=addDays(opKey(NOW()),7);modal(`${mh('فعالية جديدة','تُضاف قائمة الاشتراطات تلقائياً حسب الحضور المتوقع')}<form id="evF" class="fg" novalidate>
+  <label class="f" style="grid-column:1/-1">اسم الفعالية<input id="vf_n"></label>
+  <label class="f">التاريخ<input type="date" id="vf_k" value="${k}"></label>
+  <label class="f">الموقع<select id="vf_l">${opts(S.locs.map(l=>[l.id,l.name]),'L7')}</select></label>
+  <label class="f">البداية<input type="time" id="vf_s" value="16:00"></label><label class="f">النهاية<input type="time" id="vf_e" value="22:00"></label>
+  <label class="f">الحضور المتوقع<input type="number" min="1" id="vf_x" value="1000"></label><label class="f">موظفون إضافيون<input type="number" min="0" id="vf_m" value="2"></label>
+  <label class="f" style="grid-column:1/-1">ملاحظات<textarea id="vf_t"></textarea></label>
+  <p id="vf_err" class="hint" style="color:var(--bad);grid-column:1/-1"></p>
+  <div class="acts" style="grid-column:1/-1;margin:0"><button class="btn pri" type="submit">إضافة</button><button class="btn" type="button" data-close>إلغاء</button></div></form>`)}
+
+/* ---------- reports ---------- */
+function range(){const p=S.rp,end=p.k||opKey(NOW());let start=end;if(p.type==='weekly')start=addDays(end,-6);if(p.type==='monthly')start=end.slice(0,8)+'01';const ks=[];for(let k=start;k<=end;k=addDays(k,1))ks.push(k);return ks}
+function report(){const ks=range(),t=NOW(),R={ks,sched:0,present:0,late:0,unv:0,abs:[],lateL:[],sh:{},loc:{},cats:{}};
+  for(const s of S.shifts)R.sh[s.id]={sched:0,present:0,ontime:0};
+  for(const l of S.locs)R.loc[l.id]={need:0,got:0};
+  for(const k of ks){for(const e of active()){const x=stat(e,k,t);if(x.st==='pending')continue;R.sched++;const z=R.sh[e.sh];z.sched++;
+      if(x.r){R.present++;z.present++;if(x.r.lt){R.late++;R.lateL.push({k,e,r:x.r})}else z.ontime++;if(x.r.geo!=='ok')R.unv++}else R.abs.push({k,e})}
+    for(const s of S.shifts){if(t<new Date(win(s,k).s.getTime()+S.settings.grace*6e4))continue;for(const l of S.locs){const need=+l.req[s.id]||0;if(!need)continue;const got=S.att.filter(a=>a.k===k&&a.sh===s.id&&emp(a.emp).loc===l.id).length;R.loc[l.id].need+=need;R.loc[l.id].got+=Math.min(need,got)}}}
+  const a=fromKey(ks[0]),b=new Date(fromKey(ks[ks.length-1]).getTime()+864e5);
+  R.obs=S.obs.filter(o=>o.at>=a&&o.at<b);for(const o of R.obs)R.cats[o.cat]=(R.cats[o.cat]||0)+1;
+  R.att=pct(R.present,R.sched);R.punct=R.present?pct(R.present-R.late,R.present):0;R.verif=R.present?pct(R.present-R.unv,R.present):0;
+  const ln=Object.values(R.loc).reduce((x,y)=>({need:x.need+y.need,got:x.got+y.got}),{need:0,got:0});R.locc=pct(ln.got,ln.need);
+  const neg=R.obs.filter(o=>o.cat!=='ملاحظة إيجابية').length;
+  R.score=Math.max(0,Math.round(R.att*0.4+R.punct*0.2+R.locc*0.25+R.verif*0.15-neg*1));R.neg=neg;return R}
+V.reports=()=>{S.rp.k=S.rp.k||opKey(NOW());const R=report(),ks=R.ks;const lbl={daily:'يومي',weekly:'أسبوعي',monthly:'شهري'}[S.rp.type];
+  const period=ks.length>1?`${fShort(ks[0])} – ${fShort(ks[ks.length-1])}`:fDay(ks[0]);
+  return`<div class="ph"><div><h1>التقارير التشغيلية</h1><p>تقرير ${lbl} · ${period}</p></div>
+    <button class="btn" id="xls"><span data-i="dl"></span>Excel</button><button class="btn" id="pdf"><span data-i="dl"></span>PDF</button></div>
+  <section class="card"><div class="flt"><div class="tabs" role="group" aria-label="نوع التقرير" style="flex:2 1 260px">${[['daily','يومي'],['weekly','أسبوعي'],['monthly','شهري']].map(([v,l])=>`<button aria-pressed="${S.rp.type===v}" data-rt="${v}">${l}</button>`).join('')}</div><label>حتى تاريخ<input type="date" id="rk" value="${S.rp.k}" max="${opKey(NOW())}"></label></div></section>
+  <div id="rep" style="display:grid;gap:18px;background:var(--bg)">
+  <div class="kpis">
+    <div class="kpi"><span>نسبة الحضور</span><b>${R.att}%</b><small>${R.present} من ${R.sched} وردية مجدولة</small></div>
+    <div class="kpi bad"><span>الغياب</span><b>${R.abs.length}</b><small>وردية دون تسجيل</small></div>
+    <div class="kpi warn"><span>التأخير</span><b>${R.late}</b><small>الانضباط ${R.punct}%</small></div>
+    <div class="kpi"><span>تغطية المواقع</span><b>${R.locc}%</b><small>من الاحتياج المعتمد</small></div>
+    <div class="kpi"><span>ملاحظات</span><b>${R.obs.length}</b><small>${R.neg} سلبية</small></div>
+    <div class="kpi ${R.score>=85?'ok':R.score>=70?'warn':'bad'}"><span>أداء الشركة</span><b>${R.score}</b><small>من 100</small></div>
+  </div>
+  <p class="hint">مؤشر أداء الشركة = 40% الحضور + 20% الانضباط في الوقت + 25% تغطية المواقع + 15% التحقق من الموقع − نقطة لكل ملاحظة سلبية. معادلة مقترحة قابلة للتعديل.</p>
+  <div class="g2">
+    <section class="card"><header><div><h2>الالتزام حسب الوردية</h2><p>الحضور والانضباط لكل وردية</p></div></header><div class="rows">${S.shifts.map(s=>{const z=R.sh[s.id],p=pct(z.present,z.sched);if(!z.sched)return`<div class="row"><div><b>${esc(s.name)}</b> <small>لم تبدأ بعد في هذه الفترة</small></div><b>—</b><div class="bar"><i style="width:0"></i></div></div>`;return`<div class="row"><div><b>${esc(s.name)}</b> <small>في الوقت ${pct(z.ontime,z.present)}%</small></div><b class="num">${p}%</b><div class="bar ${p>=90?'ok':p>=80?'warn':'bad'}"><i style="width:${p}%"></i></div></div>`}).join('')}</div></section>
+    <section class="card"><header><div><h2>الالتزام بتغطية المواقع</h2><p>الحضور الفعلي مقابل الاحتياج المعتمد</p></div></header><div class="rows">${S.locs.map(l=>{const z=R.loc[l.id],p=pct(z.got,z.need);return z.need?`<div class="row"><div><b>${esc(l.name)}</b></div><b class="num">${p}%</b><div class="bar ${p>=90?'ok':p>=80?'warn':'bad'}"><i style="width:${p}%"></i></div></div>`:''}).join('')}</div></section>
+  </div>
+  <div class="g2">
+    <section class="card"><header><div><h2>سجل الغياب</h2><p>${R.abs.length} حالة</p></div></header><div class="tw"><table class="tbl"><thead><tr><th>التاريخ</th><th>الموظف</th><th>الوردية</th></tr></thead><tbody>${R.abs.slice(0,15).map(x=>`<tr><td>${fShort(x.k)}</td><td>${esc(x.e.name)}</td><td>${esc(sh(x.e.sh).name)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">لا يوجد غياب</td></tr>'}</tbody></table></div>${R.abs.length>15?`<p class="hint" style="margin-top:8px">و${R.abs.length-15} حالات أخرى في ملف Excel</p>`:''}</section>
+    <section class="card"><header><div><h2>التأخير</h2><p>${R.late} حالة</p></div></header><div class="tw"><table class="tbl"><thead><tr><th>التاريخ</th><th>الموظف</th><th>الدخول</th><th>الدقائق</th></tr></thead><tbody>${R.lateL.slice(0,15).map(x=>`<tr><td>${fShort(x.k)}</td><td>${esc(x.e.name)}</td><td class="num">${hm(x.r.in)}</td><td class="num">${x.r.lm}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">لا يوجد تأخير</td></tr>'}</tbody></table></div>${R.lateL.length>15?`<p class="hint" style="margin-top:8px">و${R.lateL.length-15} حالات أخرى في ملف Excel</p>`:''}</section>
+  </div>
+  <section class="card"><header><div><h2>الملاحظات التشغيلية</h2><p>حسب التصنيف</p></div></header><div class="rows">${Object.entries(R.cats).sort((a,b)=>b[1]-a[1]).map(([c,n])=>barRow(c,'',n,R.obs.length,c==='ملاحظة إيجابية'?'ok':'')).join('')||'<p class="hint">لا توجد ملاحظات في هذه الفترة</p>'}</div></section>
+  <p class="hint">بيانات تجريبية · أُعدّ التقرير ${fDay(opKey(NOW()))} <span class="num">${hm(NOW())}</span></p>
+  </div>`};
+
+let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
+const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+async function save(name,data){if(!DL){toast('التنزيل غير متاح في هذا العرض. افتح الصفحة من claude.ai لتنزيل الملف.');return}
+  try{await DL.save({filename:name,data});toast('تم حفظ الملف')}catch(e){toast(e?.code==='declined'?'أُلغي التنزيل':'تعذّر التنزيل في هذا العرض')}}
+const rpName=ext=>`تقرير-الحشود-${S.rp.type==='daily'?'يومي':S.rp.type==='weekly'?'أسبوعي':'شهري'}-${S.rp.k}.${ext}`;
+async function exportXls(btn){btn.disabled=true;try{await loadJs('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');const R=report(),X=window.XLSX,wb=X.utils.book_new();
+  const add=(n,rows)=>{const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=rows[0].map(()=>({wch:22}));ws['!views']=[{RTL:true}];X.utils.book_append_sheet(wb,ws,n)};
+  add('الملخص',[['المؤشر','القيمة'],['الفترة',`${R.ks[0]} إلى ${R.ks[R.ks.length-1]}`],['نسبة الحضور %',R.att],['ورديات مجدولة',R.sched],['حضور',R.present],['غياب',R.abs.length],['تأخير',R.late],['الانضباط %',R.punct],['التحقق من الموقع %',R.verif],['تغطية المواقع %',R.locc],['ملاحظات',R.obs.length],['مؤشر أداء الشركة',R.score],['تنبيه','بيانات تجريبية وهمية — نموذج أولي']]);
+  add('الورديات',[['الوردية','مجدول','حاضر','في الوقت','الحضور %'],...S.shifts.map(s=>{const z=R.sh[s.id];return[s.name,z.sched,z.present,z.ontime,pct(z.present,z.sched)]})]);
+  add('المواقع',[['الموقع','النوع','الاحتياج التراكمي','المغطى','التغطية %'],...S.locs.map(l=>{const z=R.loc[l.id];return[l.name,l.type,z.need,z.got,pct(z.got,z.need)]})]);
+  add('الغياب',[['التاريخ','الرقم الوظيفي','الموظف','الوردية','الموقع'],...R.abs.map(x=>[x.k,x.e.id,x.e.name,sh(x.e.sh).name,loc(x.e.loc)?.name])]);
+  add('التأخير',[['التاريخ','الرقم الوظيفي','الموظف','الوردية','الدخول','دقائق التأخير'],...R.lateL.map(x=>[x.k,x.e.id,x.e.name,sh(x.r.sh).name,hm(x.r.in),x.r.lm])]);
+  add('الملاحظات',[['الرقم','التاريخ','الموظف','الموقع','التصنيف','الوصف','الإجراء','المتابعة'],...R.obs.map(o=>[o.id,keyOf(o.at)+' '+hm(o.at),emp(o.emp)?.name,loc(o.loc)?.name,o.cat,o.desc,o.action,FU[o.fu][0]])]);
+  wb.Workbook={Views:[{RTL:true}]};
+  await save(rpName('xlsx'),new Blob([X.write(wb,{type:'array',bookType:'xlsx'})]))}catch(e){toast('تعذّر تحميل مكتبة Excel')}finally{btn.disabled=false}}
+async function exportPdf(btn){btn.disabled=true;toast('جارٍ إعداد ملف PDF…');const root=document.documentElement;try{await loadJs('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  root.classList.add('cap');const el=$('#rep');const c=await window.html2canvas(el,{scale:2,backgroundColor:'#f2f4f7',windowWidth:1100,width:el.scrollWidth});root.classList.remove('cap');
+  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),m=10,iw=190,ppm=c.width/iw,ph=277*ppm;
+  for(let y=0,i=0;y<c.height;y+=ph,i++){const s=document.createElement('canvas');s.width=c.width;s.height=Math.min(ph,c.height-y);s.getContext('2d').drawImage(c,0,y,c.width,s.height,0,0,c.width,s.height);if(i)pdf.addPage();pdf.addImage(s.toDataURL('image/jpeg',.9),'JPEG',m,m,iw,s.height/ppm)}
+  await save(rpName('pdf'),pdf.output('blob'))}catch(e){toast('تعذّر إنشاء ملف PDF')}finally{root.classList.remove('cap');btn.disabled=false}}
+
+V.config=()=>{const G=S.settings,k=opKey(NOW());const pts=S.att.filter(a=>a.k===k&&a.geo!=='denied').map(a=>({lat:a.lat,lng:a.lng,ok:a.geo==='ok'}));
+  return`<div class="ph"><div><h1>الإعدادات والتدقيق</h1><p>النطاق الجغرافي المعتمد وقواعد الحضور وسجل التدقيق</p></div></div>
+  <div class="g2">
+  <section class="card"><header><div><h2>النطاق الجغرافي لموقع العمل</h2><p>يُقارن موقع الموظف عند التسجيل بهذا المركز ونصف القطر. التغيير لا يُعدّل السجلات السابقة.</p></div></header>
+    <form id="geoF" class="fg" novalidate>
+      <label class="f">خط العرض<input id="gLat" inputmode="decimal" value="${G.lat}"></label>
+      <label class="f">خط الطول<input id="gLng" inputmode="decimal" value="${G.lng}"></label>
+      <label class="f">نصف القطر (متر)<input id="gRad" type="number" min="50" max="3000" value="${G.radius}"></label>
+      <label class="f">فترة السماح للتأخير (دقيقة)<input id="gGr" type="number" min="0" max="60" value="${G.grace}"></label>
+      <label class="f">السماح بالتسجيل قبل الوردية (دقيقة)<input id="gEa" type="number" min="0" max="180" value="${G.early}"></label>
+      <label class="f">مدة حفظ بيانات الموقع (شهر)<input id="gRet" type="number" min="1" max="60" value="${G.retention}"></label>
+      <p id="g_err" class="hint" style="color:var(--bad);grid-column:1/-1"></p>
+      <div class="acts" style="grid-column:1/-1;margin:0"><button class="btn pri" type="submit">حفظ الإعدادات</button></div>
+    </form>
+    <p class="hint" style="margin-top:10px">الإحداثيات الحالية افتراضية للعرض؛ تُستبدل بإحداثيات المركز التجاري الفعلية عند التشغيل.</p><p class="hint" style="margin-top:6px">إقرار حماية البيانات: وقّع ${S.emps.filter(e=>e.consent).length} من ${S.emps.length} موظفاً، ورفض ${S.emps.filter(e=>e.consent===false).length}. يُؤخذ الموقع لحظة التسجيل فقط دون تتبع مستمر.</p></section>
+  <section class="card"><header><div><h2>مواقع التسجيل اليوم</h2><p>كل نقطة تسجيل حضور؛ الأحمر خارج النطاق</p></div></header><div style="display:grid;place-items:center">${geoSvg(pts,280)}</div></section>
+  </div>
+  <section class="card"><header><div><h2>سجل التدقيق</h2><p>سجل إلحاقي فقط: كل قيد مربوط ببصمة القيد السابق، فأي تعديل أو حذف يكسر السلسلة.</p></div><button class="btn" id="verify">التحقق من سلامة السجل</button></header>
+    <div class="scroll"><table class="tbl stack"><thead><tr><th>الوقت</th><th>المنفّذ</th><th>الإجراء</th><th>التفاصيل</th><th>البصمة</th></tr></thead><tbody>${[...S.audit].reverse().slice(0,60).map(a=>`<tr style="cursor:default"><td class="num">${fShort(keyOf(a.t))} ${hm(a.t)}</td><td>${esc(a.who)}</td><td>${esc(a.act)}</td><td>${esc(a.det)}</td><td class="num" style="font-size:12.5px;color:var(--mut)">${a.h}</td></tr>`).join('')}</tbody></table></div>
+    <p class="hint" style="margin-top:8px">آخر ${Math.min(60,S.audit.length)} من ${S.audit.length} قيد</p></section>`};
+
+V.readiness=()=>{const L=[['الواجهة الكاملة بالعربية وRTL','مكتمل كنموذج','ok','كل الشاشات تعمل ببيانات تجريبية داخل المتصفح.'],['المصادقة الآمنة','غير منفّذ','bad','تسجيل الدخول الحالي شكلي. المقترح: حسابات فردية بكلمة مرور ورمز تحقق للجوال.'],['الصلاحيات حسب الدور','على مستوى الواجهة فقط','warn','يجب فرضها على الخادم وقواعد قاعدة البيانات، لا في المتصفح.'],['قاعدة بيانات دائمة','غير منفّذ','bad','البيانات تُفقد عند إعادة تحميل الصفحة.'],['حماية سجلات الحضور','غير منفّذ','bad','المطلوب: كتابة السجل عبر الخادم فقط، بلا صلاحية تعديل أو حذف لأي دور.'],['سجل التدقيق','محاكاة','warn','البصمة المتسلسلة موضّحة هنا للعرض، وتُنقل للخادم في النسخة التشغيلية.'],['التحقق الجغرافي','محاكاة','warn','يُحسب الآن في المتصفح. المطلوب: ختم الوقت من الخادم، والتحقق من المسافة على الخادم، ورصد المواقع الوهمية.'],['الامتثال لنظام حماية البيانات الشخصية','محاكاة','warn','الإقرار ومدة الحفظ موجودان في الواجهة؛ يلزم مراجعة قانونية للنص وحذف تلقائي على الخادم بعد انتهاء المدة.'],['النشر عبر HTTPS','لم يُنشر','plain','الموقع الجغرافي في المتصفحات يتطلب HTTPS أصلاً.']];
+  return`<div class="ph"><div><h1>جاهزية التشغيل</h1><p>ما الذي يعمل في هذا النموذج، وما المطلوب قبل الاعتماد عليه فعلياً</p></div></div>
+  ${demoNote('لا يُعتمد على التحقق من الحضور أو الموقع تشغيلياً قبل بناء الخادم وقاعدة البيانات واختبارهما.')}
+  <section class="card" style="padding:0"><div class="list">${L.map(x=>`<div class="li" style="cursor:default;padding:14px 18px;align-items:flex-start"><div><b>${x[0]}</b><small>${x[3]}</small></div>${chip(x[1],x[2])}</div>`).join('')}</div></section>
+  <section class="card"><header><div><h2>البنية المقترحة للمرحلة التالية</h2><p>متوافقة مع ما يلزم من أمان وتدقيق</p></div></header>
+    <div class="rows">${[['الواجهة','هذا التطبيق نفسه، يُبنى كتطبيق ويب متجاوب (يعمل على الجوال والآيباد والكمبيوتر).'],['المصادقة والصلاحيات','Firebase Authentication مع دورين: أمن وموظف، وقواعد أمان تمنع الموظف من قراءة غير بياناته.'],['قاعدة البيانات','Cloud Firestore: موظفون، ورديات، مواقع، حضور، ملاحظات، تدقيق.'],['تسجيل الحضور','Cloud Function تستقبل الإحداثيات، وتختم الوقت من الخادم، وتحسب المسافة، وتمنع التكرار، وتكتب السجل والتدقيق معاً.'],['الصور','Cloud Storage مع صلاحية رفع للأمن فقط.'],['التقارير','توليد Excel وPDF من الخادم أو من المتصفح.']].map(x=>`<div><b>${x[0]}</b><p class="hint" style="margin-top:2px">${x[1]}</p></div>`).join('')}</div></section>`};
+
+/* ---------- employee app ---------- */
+function myWindow(e,t=NOW()){const s=sh(e.sh),k=opKey(t);for(const kk of [addDays(k,-1),k,addDays(k,1)]){const w=win(s,kk);if(t>=new Date(w.s.getTime()-S.settings.early*6e4)&&t<w.e)return{k:kk,w}}
+  for(const kk of [k,addDays(k,1)]){const w=win(s,kk);if(w.s>t)return{k:kk,w,next:true}}return null}
+let simOpen=false,busy=false;
+function renderEmp(){const e=emp(S.user),t=NOW(),s=sh(e.sh),mw=myWindow(e,t);
+  $('#eName').textContent=e.name;$('#eId').textContent=e.id+' · موظف إدارة الحشود';
+  if(e.consent==null){$('#emain').innerHTML=`<section class="card"><header><div><h2>إقرار حماية البيانات الشخصية</h2><p>مطلوب مرة واحدة قبل أول تسجيل حضور</p></div></header>
+    <div class="rows" style="gap:10px"><p><b>ما يُجمع:</b> وقت الحضور والانصراف، وموقعك الجغرافي لحظة الضغط على الزر فقط.</p><p><b>ما لا يُجمع:</b> لا يُتتبَّع موقعك أثناء الوردية ولا خارجها.</p><p><b>الغرض:</b> التحقق من وجودك في موقع العمل المعتمد.</p><p><b>من يطّلع عليها:</b> إدارة الأمن في المركز التجاري فقط.</p><p><b>مدة الحفظ:</b> ${S.settings.retention} شهراً ثم تُحذف.</p><p><b>حقوقك:</b> الاطلاع على بياناتك وطلب تصحيح الخطأ منها.</p></div>
+    <p class="hint" style="margin-top:12px">صياغة مقترحة تحتاج مراجعة قانونية؛ بيانات الموقع من البيانات الحساسة في نظام حماية البيانات الشخصية.</p>
+    <div class="acts"><button class="btn pri" data-consent="yes">أوافق</button><button class="btn" data-consent="no">لا أوافق</button></div></section>`;return}
+  const open=S.att.find(a=>a.emp===e.id&&!a.out);const doneRec=mw&&!mw.next?S.att.find(a=>a.emp===e.id&&a.k===mw.k):null;
+  let state='none';if(open)state='out';else if(doneRec)state='done';else if(mw&&!mw.next)state='in';
+  const recs=S.att.filter(a=>a.emp===e.id).sort((a,b)=>b.in-a.in);const lr=recs[0];
+  $('#emain').innerHTML=`${demoNote('نسخة تجريبية للمراجعة: التحقق من الموقع هنا محاكاة ولا يُعتمد عليه تشغيلياً بعد.')}
+  <section class="card"><header><div><h2>ورديتي</h2><p>${fDay(mw?.k||opKey(t))}</p></div>${chip(state==='out'?'على رأس العمل':state==='done'?'اكتملت الوردية':state==='in'?'بانتظار تسجيل الحضور':'لا توجد وردية الآن',state==='out'?'ok':state==='in'?'warn':'plain')}</header>
+    <dl class="dl"><dt>الوردية</dt><dd>${esc(s.name)} <span class="num">${shTime(s)}</span></dd><dt>موقع التمركز</dt><dd>${esc(loc(e.loc)?.name)}</dd><dt>الوقت الآن</dt><dd class="num" id="clk">${hm(t)}</dd></dl></section>
+  <section class="card punch">
+    ${state==='in'?`<button class="pbtn" id="punch"><span>تسجيل الحضور</span><small>سيُطلب إذن الموقع</small></button>`:
+      state==='out'?`<button class="pbtn out" id="punch"><span>تسجيل الانصراف</span><small>دخول ${hm(open.in)}</small></button>`:
+      `<button class="pbtn" disabled><span>${state==='done'?'تم التسجيل':'التسجيل مغلق'}</span><small>${state==='done'?`دخول ${hm(doneRec.in)} · انصراف ${hm(doneRec.out)}`:mw?.next?`يفتح ${hm(new Date(mw.w.s.getTime()-S.settings.early*6e4))}`:''}</small></button>`}
+    <p class="hint" style="max-width:44ch">يُسجَّل الوقت والإحداثيات تلقائياً، ولا يمكن تعديلهما. يُسمح بالتسجيل قبل بداية الوردية بـ${S.settings.early} دقيقة.</p>
+    <div id="sim" class="sim" ${simOpen?'':'hidden'}>
+      <div class="demo" style="background:var(--infob);border-color:transparent"><span>${ic('pin')}</span><span>لم يسمح هذا العرض بالوصول إلى موقع الجهاز (العرض التجريبي يعمل داخل إطار مقيّد). لمراجعة السيناريوهات، اختر حالة محاكاة:</span></div>
+      <div class="btns"><button class="btn" data-sim="in">داخل النطاق</button><button class="btn" data-sim="out">خارج النطاق</button><button class="btn dan" data-sim="denied">رفض إذن الموقع</button></div>
+    </div>
+    ${lr&&lr.src!=='seed'?`<div class="card" style="width:100%;max-width:460px;text-align:start;background:var(--soft)"><b>آخر تسجيل</b><dl class="dl" style="margin-top:8px"><dt>دخول</dt><dd class="num">${hm(lr.in)}</dd><dt>انصراف</dt><dd class="num">${lr.out?hm(lr.out):'—'}</dd><dt>التحقق</dt><dd>${chip(...geoTxt(lr))}${lr.dist!=null?` <span class="hint num">${lr.dist} م</span>`:''}</dd></dl></div>`:''}
+  </section>
+  <section class="card" style="display:grid;gap:8px"><button class="sosbtn" id="sosOpen">${ic('shield')}زر الطوارئ</button><p class="hint">يصل البلاغ فوراً لغرفة الأمن مع موقعك ووقته. في الخطر الحقيقي اتصل أيضاً بـ 911.</p>${S.sos.filter(x=>x.emp===e.id).slice(-1).map(x=>`<p class="hint">آخر بلاغ: ${esc(x.type)} · <span class="num">${hm(x.t)}</span> · ${x.ack?`<b style="color:var(--ok)">استلمته إدارة الأمن ${hm(x.ack)}</b>`:'<b style="color:var(--warn)">بانتظار الاستلام</b>'}</p>`).join('')}</section>
+  ${e.consent===false?`<div class="demo"><span>${ic('pin')}</span><span>اخترت عدم مشاركة موقعك؛ سيُسجَّل حضورك بدون موقع ويظهر لإدارة الأمن كغير متحقق. <button class="btn sm" data-consent="reset" style="margin-inline-start:6px">مراجعة الإقرار</button></span></div>`:''}
+  ${state==='out'?(()=>{const ld=S.dens.filter(d=>d.emp===e.id).sort((a,b)=>b.t-a.t)[0];return`<section class="card"><header><div><h2>بلاغ الكثافة في موقعي</h2><p>${esc(loc(e.loc)?.name)} · اختر المستوى الأقرب لما تراه الآن</p></div>${ld?chip(`آخر بلاغ: ${ld.lvl} · ${hm(ld.t)}`,'plain'):''}</header>
+    <label class="f" style="margin-bottom:10px">العدد التقديري للأشخاص (اختياري)<input type="number" min="0" id="denCnt" inputmode="numeric" placeholder="السعة القصوى ${loc(e.loc)?.cap||'—'}"></label>
+    <div class="denb">${DEN.map((d,i)=>`<button class="btn" data-den="${i+1}" style="border-color:var(--${d[2]})"><b style="color:var(--${d[2]})">${i+1}</b><span>${d[0]}</span><small>${d[1]}</small></button>`).join('')}</div></section>`})():''}
+  <section class="card"><header><div><h2>سجل حضوري</h2><p>للاطلاع فقط — لا يمكن تعديل السجلات أو حذفها</p></div></header>
+    <div class="tw"><table class="tbl"><thead><tr><th>التاريخ</th><th>دخول</th><th>انصراف</th><th>الموقع</th></tr></thead><tbody>${recs.slice(0,14).map(a=>`<tr style="cursor:default"><td>${fShort(a.k)}</td><td class="num">${hm(a.in)}${a.lt?` <small style="color:var(--warn)">+${a.lm}د</small>`:''}</td><td class="num">${a.out?hm(a.out):'—'}</td><td>${chip(...geoTxt(a))}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">لا توجد سجلات بعد</td></tr>'}</tbody></table></div></section>`;
+}
+function getPos(){return new Promise((ok,no)=>{if(!navigator.geolocation)return no(0);try{navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy)}),err=>no(err?.code),{enableHighAccuracy:true,timeout:6000,maximumAge:0})}catch(x){no(0)}})}
+function punch(pos){if(busy)return;busy=true;const e=emp(S.user),t=new Date(),G=S.settings;
+  const open=S.att.find(a=>a.emp===e.id&&!a.out);
+  if(open){open.out=t;open.outPos=pos;audit(e.name,'تسجيل انصراف',`${open.id}${pos?` · ${Math.round(hav(G.lat,G.lng,pos.lat,pos.lng))} م`:' · دون موقع'}`);toast('تم تسجيل الانصراف '+hm(t))}
+  else{const mw=myWindow(e,t);if(!mw||mw.next){busy=false;toast('لا توجد وردية متاحة للتسجيل الآن');return}
+    if(S.att.some(a=>a.emp===e.id&&a.k===mw.k)){busy=false;toast('تم رفض التسجيل: يوجد تسجيل حضور سابق لهذه الوردية');audit(e.name,'محاولة تسجيل مكرر','رُفضت');return}
+    const r={id:'A'+(S.att.length+1)+'-'+t.getTime().toString(36).slice(-4),emp:e.id,k:mw.k,sh:e.sh,in:t,out:null,lat:pos?.lat??null,lng:pos?.lng??null,acc:pos?.acc??null,dist:null,geo:'denied',lm:Math.max(0,Math.round((t-mw.w.s)/6e4)),src:'app',rev:null};
+    if(pos){r.dist=Math.round(hav(G.lat,G.lng,pos.lat,pos.lng));r.geo=r.dist<=G.radius?'ok':'out'}r.lt=r.lm>G.grace;
+    S.att.push(r);audit(e.name,'تسجيل حضور',`${r.id} · ${geoTxt(r)[0]}${r.dist!=null?` · ${r.dist} م`:''}`);
+    toast(r.geo==='ok'?'تم تسجيل الحضور — الموقع داخل النطاق':r.geo==='out'?'تم التسجيل مع تنبيه: الموقع خارج النطاق':'تم التسجيل مع تنبيه: لم يُمنح إذن الموقع')}
+  simOpen=false;busy=false;renderEmp()}
+async function startPunch(){if(emp(S.user).consent===false)return punch(null);const b=$('#punch');if(b){b.disabled=true;b.querySelector('small').textContent='جارٍ تحديد الموقع…'}
+  try{const p=await getPos();punch(p)}catch(code){simOpen=true;renderEmp()}}
+function simPunch(kind){const G=S.settings,r=Math.random;if(kind==='denied')return punch(null);
+  const m=kind==='in'?r()*G.radius*0.7:G.radius+200+r()*900;const[lat,lng]=offset(G.lat,G.lng,m,r()*Math.PI*2);punch({lat,lng,acc:Math.round(10+r()*20)})}
+
+/* ---------- routing & rendering ---------- */
+function shell(){const t=NOW(),cs=curShift(t);$('#tDate').textContent=fD.format(t);$('#tShift').textContent=`${hm(t)} · ${cs?cs.name+' ('+shTime(cs)+')':'خارج أوقات الورديات'}`}
+function view(){return NAV.some(n=>n[0]===location.hash.slice(1))?location.hash.slice(1):'dashboard'}
+function render(){
+  $('#login').hidden=!!S.role;$('#adm').hidden=S.role!=='adm';$('#emp').hidden=S.role!=='emp';
+  if(S.role==='emp'){renderEmp();return}
+  if(S.role!=='adm')return;
+  const v=view();shell();
+  $('#nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" ${n[0]===v?'aria-current="page"':''}>${ic(n[2])}${n[1]}</a>`).join('');
+  $('#main').innerHTML=sosBanner()+V[v]();icons($('#main'));
+  if(v==='dashboard')gapRows();if(v==='attendance')attTable();if(v==='employees')empTable();
+  $('#sb').classList.remove('open');$('#scrim').hidden=true;
+}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+
+/* ---------- events ---------- */
+let lrole='adm';
+function fillLogin(){const cs=curShift();const list=[...active()].sort((a,b)=>(a.sh===cs?.id?0:1)-(b.sh===cs?.id?0:1));$('#le').innerHTML=list.map(e=>`<option value="${e.id}">${esc(e.name)} · ${esc(sh(e.sh).name)}</option>`).join('')}
+document.addEventListener('click',ev=>{const t=ev.target;let x;
+  if(x=t.closest('.role')){lrole=x.dataset.r;$$('.role').forEach(b=>b.setAttribute('aria-pressed',b===x));$('#uWrap').hidden=lrole!=='adm';$('#eWrap').hidden=lrole!=='emp';return}
+  if(t.closest('[data-out]')){S.role=null;S.user=null;simOpen=false;history.replaceState(null,'',location.pathname+location.search);render();return}
+  if(t.closest('#menuBtn')){$('#sb').classList.add('open');$('#scrim').hidden=false;return}
+  if(t.closest('#scrim')){$('#sb').classList.remove('open');$('#scrim').hidden=true;return}
+  if(x=t.closest('[data-rec]')){recModal(x.dataset.rec);return}
+  if(x=t.closest('[data-rv]')){const r=S.att.find(a=>a.id===x.dataset.rv);r.rev={res:'اعتُمد بعد المراجعة',t:new Date()};audit('مسؤول الأمن','مراجعة سجل حضور',`${r.id} · اعتماد`);toast('تم اعتماد السجل وتوثيق المراجعة');closeM();render();return}
+  if(x=t.closest('[data-obsfor]')){obsForm(x.dataset.obsfor);return}
+  if(x=t.closest('[data-editemp]')){empForm(x.dataset.editemp);return}
+  if(x=t.closest('tr[data-emp]')){empModal(x.dataset.emp);return}
+  if(t.closest('#addEmp')){empForm(null);return}
+  if(t.closest('#addLoc')){locForm();return}
+  if(t.closest('#addEv')){evForm();return}
+  if(t.closest('#sosOpen')){modal(`${mh('بلاغ طوارئ','اختر نوع الحالة؛ يصل البلاغ لغرفة الأمن مع موقعك')}<div class="denb">${SOS.map(x=>`<button class="btn" data-sos="${esc(x)}" style="border-color:var(--bad);min-height:64px">${esc(x)}</button>`).join('')}</div><p class="hint" style="margin-top:12px">نسخة تجريبية: البلاغ لا يصل لأي جهة فعلية. في الخطر الحقيقي اتصل بـ 911.</p>`);return}
+  if(x=t.closest('[data-sos]')){const e=emp(S.user),ty=x.dataset.sos;S.sos.push({id:'SOS-'+(S.sos.length+1),emp:e.id,loc:e.loc,type:ty,t:new Date(),ack:null});audit(e.name,'بلاغ طوارئ',`${ty} · ${loc(e.loc)?.name}`);closeM();toast('أُرسل بلاغ الطوارئ لغرفة الأمن');renderEmp();return}
+  if(t.closest('#hoSave')){const cs=curShift(),txt=$('#hoT').value.trim();if(!cs)return;if(txt.length<5){$('#ho_err').textContent='اكتب ملاحظات التسليم.';return}const k=opKey(NOW());S.hand.push({id:'HO-'+(S.hand.length+1),k,sh:cs.id,to:cs.id%3+1,t:new Date(),by:'مسؤول الأمن (تجريبي)',text:txt,sum:hoSummary(k,cs.id),rec:null});audit('مسؤول الأمن','تسليم وردية',`${cs.name} ← ${sh(cs.id%3+1).name}`);toast('تم تسليم الوردية');render();return}
+  if(x=t.closest('[data-hrec]')){const h=S.hand.find(y=>y.id===x.dataset.hrec);h.rec=new Date();audit('مسؤول الأمن','استلام وردية',`${sh(h.to).name} من ${sh(h.sh).name}`);toast('تم استلام الوردية وتوثيقه');render();return}
+  if(x=t.closest('[data-ack]')){const o=S.sos.find(y=>y.id===x.dataset.ack);o.ack=new Date();audit('مسؤول الأمن','استلام بلاغ طوارئ',`${o.id} · ${o.type}`);toast('تم استلام البلاغ وتوثيقه');render();return}
+  if(x=t.closest('[data-consent]')){const e=emp(S.user),v=x.dataset.consent;if(v==='reset'){e.consent=null}else{e.consent=v==='yes'?new Date():false;audit(e.name,v==='yes'?'موافقة على إقرار حماية البيانات':'رفض مشاركة الموقع',e.id)}renderEmp();scrollTo(0,0);return}
+  if(x=t.closest('[data-den]')){const e=emp(S.user),n=+x.dataset.den;if(!S.att.some(a=>a.emp===e.id&&!a.out)){toast('سجّل حضورك أولاً');return}const cn=parseInt($('#denCnt')?.value)||null,L=loc(e.loc);S.dens.push({loc:e.loc,lvl:n,cnt:cn,t:new Date(),emp:e.id});audit(e.name,'بلاغ كثافة',`${L?.name} · مستوى ${n}${cn?` · ${cn} شخص`:''}`);toast(n>=4||(cn&&L?.cap&&cn/L.cap>=.8)?'وصل البلاغ لإدارة الأمن كتنبيه عاجل':'تم إرسال بلاغ الكثافة');renderEmp();return}
+  if(x=t.closest('[data-saveshift]')){const s=sh(+x.dataset.saveshift),a=$('#ss'+s.id).value,b=$('#se'+s.id).value;if(!a||!b||a===b){toast('أدخل وقتي بداية ونهاية مختلفين');return}const old=shTime(s);s.start=a;s.end=b;audit('مسؤول الأمن','تعديل أوقات وردية',`${s.name}: ${old} ← ${shTime(s)}`);toast('تم حفظ أوقات '+s.name);render();return}
+  if(x=t.closest('[data-locsh]')){S.locSh=+x.dataset.locsh;render();return}
+  if(x=t.closest('[data-rt]')){S.rp.type=x.dataset.rt;render();return}
+  if(x=t.closest('#xls')){exportXls(x);return}
+  if(x=t.closest('#pdf')){exportPdf(x);return}
+  if(t.closest('#verify')){let p='0',ok=true;for(const e of S.audit){const h=djb(p+JSON.stringify([e.t.getTime(),e.who,e.act,e.det]));if(h!==e.h){ok=false;break}p=h}toast(ok?`السلسلة سليمة: ${S.audit.length} قيد دون تعديل`:'تحذير: تم رصد تعديل في السجل');return}
+  if(t.closest('#punch')){startPunch();return}
+  if(x=t.closest('[data-sim]')){simPunch(x.dataset.sim);return}
+});
+document.addEventListener('change',ev=>{const t=ev.target;
+  if(t.id==='dashSh'){S.dashSh=+t.value;gapRows();return}
+  if(['fk','fsh','fst'].includes(t.id)){S.f[t.id==='fk'?'k':t.id==='fsh'?'sh':'st']=t.value||(t.id==='fk'?opKey(NOW()):'');attTable();return}
+  if(['esh','est'].includes(t.id)){S.f[t.id]=t.value;empTable();return}
+  if(['ofu','oc'].includes(t.id)){S.f[t.id]=t.value;render();return}
+  if(t.id==='rk'){S.rp.k=t.value||opKey(NOW());render();return}
+  if(t.dataset.mvsh){const e=emp(t.dataset.mvsh),o=sh(e.sh).name;e.sh=+t.value;audit('مسؤول الأمن','نقل موظف بين الورديات',`${e.name}: ${o} ← ${sh(e.sh).name}`);toast('تم نقل '+e.name);render();return}
+  if(t.dataset.req){const l=loc(t.dataset.req),v=Math.max(0,Math.min(50,parseInt(t.value)||0));const o=l.req[S.locSh];l.req[S.locSh]=v;audit('مسؤول الأمن','تعديل احتياج موقع',`${l.name} · ${sh(S.locSh).name}: ${o} ← ${v}`);render();return}
+  if(t.dataset.assign&&t.value){const e=emp(t.value),l=loc(t.dataset.assign),o=loc(e.loc)?.name;e.loc=l.id;audit('مسؤول الأمن','تعيين موظف على موقع',`${e.name}: ${o} ← ${l.name}`);toast(`تم تعيين ${e.name} على ${l.name}`);render();return}
+  if(t.dataset.cap){const l=loc(t.dataset.cap),v=Math.max(0,parseInt(t.value)||0),o=l.cap;l.cap=v;audit('مسؤول الأمن','تعديل السعة القصوى',`${l.name}: ${o} ← ${v}`);toast('تم حفظ السعة القصوى');render();return}
+  if(t.dataset.evchk){const[id,c]=t.dataset.evchk.split(':'),ev=S.events.find(x=>x.id===id);ev.chk[c]=t.checked;audit('مسؤول الأمن','تحديث اشتراطات فعالية',`${ev.name}: ${EVCHK.find(x=>x[0]===c)[1]} — ${t.checked?'مكتمل':'غير مكتمل'}`);render();return}
+  if(t.dataset.fu){const o=S.obs.find(x=>x.id===t.dataset.fu);o.fu=t.value;audit('مسؤول الأمن','تحديث متابعة ملاحظة',`${o.id}: ${FU[o.fu][0]}`);toast('تم تحديث حالة المتابعة');render();return}
+  if(t.id==='of_p'){for(const u of photoUrls)URL.revokeObjectURL(u);photoUrls=[...t.files].filter(f=>f.type.startsWith('image/')).slice(0,6).map(f=>URL.createObjectURL(f));$('#of_pv').innerHTML=photoUrls.map(u=>`<img src="${u}" alt="معاينة">`).join('');return}
+});
+document.addEventListener('input',ev=>{const t=ev.target;
+  if(t.id==='fq'){S.f.q=t.value;attTable()}if(t.id==='eq'){S.f.eq=t.value;empTable()}});
+document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;
+  if(f.id==='lf'){S.role=lrole;if(lrole==='emp')S.user=$('#le').value;else if(!location.hash)history.replaceState(null,'','#dashboard');render();scrollTo(0,0);return}
+  if(f.id==='empF'){const id=f.dataset.id,n=$('#ef_n').value.trim(),i=$('#ef_i').value.trim().toUpperCase(),m=$('#ef_m').value.trim(),err=$('#ef_err');
+    if(n.split(/\s+/).length<2)return err.textContent='أدخل الاسم الكامل (اسمان على الأقل).';
+    if(!/^CM-\d{3,6}$/.test(i))return err.textContent='الرقم الوظيفي بالصيغة CM-2001.';
+    if(!id&&emp(i))return err.textContent='الرقم الوظيفي مستخدم مسبقاً.';
+    if(m&&!/^05\d{8}$/.test(m))return err.textContent='رقم الجوال يبدأ بـ05 ويتكون من 10 أرقام.';
+    const d={name:n,mob:m,st:$('#ef_s').value,sh:+$('#ef_h').value,loc:$('#ef_l').value};
+    if(id){Object.assign(emp(id),d);audit('مسؤول الأمن','تعديل بيانات موظف',`${id} · ${n}`)}else{S.emps.push({id:i,...d});audit('مسؤول الأمن','إضافة موظف',`${i} · ${n}`)}
+    closeM();toast('تم الحفظ');render();return}
+  if(f.id==='locF'){const n=$('#lf_n').value.trim();if(!n)return $('#lf_err').textContent='أدخل اسم الموقع.';const id='L'+(S.locs.length+1)+Date.now().toString(36).slice(-3);
+    S.locs.push({id,name:n,type:$('#lf_t').value,cap:Math.max(0,parseInt($('#lf_cap').value)||0),req:Object.fromEntries(S.shifts.map(s=>[s.id,Math.max(0,parseInt($('#lf_'+s.id).value)||0)]))});audit('مسؤول الأمن','إضافة موقع تشغيلي',n);closeM();toast('تمت إضافة الموقع');render();return}
+  if(f.id==='evF'){const n=$('#vf_n').value.trim(),x=parseInt($('#vf_x').value),m=parseInt($('#vf_m').value)||0,k=$('#vf_k').value,err=$('#vf_err');if(!n)return err.textContent='أدخل اسم الفعالية.';if(!k)return err.textContent='اختر التاريخ.';if(!(x>0))return err.textContent='أدخل الحضور المتوقع.';
+    const ev={id:'EV-'+(S.events.length+1),name:n,k,start:$('#vf_s').value||'16:00',end:$('#vf_e').value||'22:00',loc:$('#vf_l').value,exp:x,extra:Math.max(0,m),chk:Object.fromEntries(EVCHK.map(c=>[c[0],false])),note:$('#vf_t').value.trim()};S.events.push(ev);audit('مسؤول الأمن','إضافة فعالية',`${n} · ${k} · ${x} زائر`);closeM();toast(x>5000?'أُضيفت الفعالية — يلزم التعاقد مع شركة تنظيم حشود':'أُضيفت الفعالية');render();return}
+  if(f.id==='obsF'){const e=$('#of_e').value,d=$('#of_d').value.trim(),err=$('#of_err');if(!e)return err.textContent='اختر الموظف.';if(d.length<5)return err.textContent='أضف وصفاً واضحاً للملاحظة.';
+    const at=$('#of_t').value?new Date($('#of_t').value):new Date();const o={id:'OB-'+(201+S.obs.length),emp:e,at,loc:$('#of_l').value,cat:$('#of_c').value,desc:d,photos:photoUrls,action:$('#of_a').value.trim(),fu:$('#of_f').value};photoUrls=[];
+    S.obs.push(o);audit('مسؤول الأمن','تسجيل ملاحظة',`${o.id} · ${emp(e).name} · ${o.cat}`);closeM();toast('تم تسجيل الملاحظة');if(view()!=='observations')location.hash='observations';else render();return}
+  if(f.id==='geoF'){const rt=parseInt($('#gRet').value);if(!(rt>=1&&rt<=60))return $('#g_err').textContent='مدة الحفظ بين 1 و60 شهراً.';S.settings.retention=rt;const la=parseFloat($('#gLat').value),ln=parseFloat($('#gLng').value),r=parseInt($('#gRad').value),g=parseInt($('#gGr').value),ea=parseInt($('#gEa').value),err=$('#g_err');
+    if(!(la>=-90&&la<=90&&ln>=-180&&ln<=180))return err.textContent='إحداثيات غير صحيحة.';if(!(r>=50&&r<=3000))return err.textContent='نصف القطر بين 50 و3000 متر.';if(!(g>=0&&g<=60)||!(ea>=0&&ea<=180))return err.textContent='تحقق من قيم الدقائق.';
+    Object.assign(S.settings,{lat:la,lng:ln,radius:r,grace:g,early:ea});audit('مسؤول الأمن','تعديل إعدادات النطاق',`${la.toFixed(5)}, ${ln.toFixed(5)} · ${r} م · سماح ${g} د`);toast('تم حفظ الإعدادات');render();return}
+});
+setInterval(()=>{if(S.role==='adm'&&!$('#modal').hidden===false&&['dashboard'].includes(view()))render();else if(S.role==='adm')shell();else if(S.role==='emp'&&$('#clk'))$('#clk').textContent=hm(NOW())},30000);
+
+seed();icons(document);fillLogin();render();
+}
+</script>
+</body>
+</html>

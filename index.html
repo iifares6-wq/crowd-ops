@@ -730,7 +730,8 @@ document.addEventListener('click',async ev=>{const t=ev.target;let x;
   if(x=t.closest('#xls')){exportXls(x);return}
   if(x=t.closest('#pdf')){exportPdf(x);return}
   if(x=t.closest('#gMe')){x.disabled=true;try{const p=await getPos();$('#gLat').value=p.lat.toFixed(6);$('#gLng').value=p.lng.toFixed(6);toast(`تم أخذ موقعك الحالي (دقة ±${p.acc} م). اضغط «حفظ الإعدادات».`)}catch(e){toast('تعذّر تحديد موقعك. فعّل خدمة الموقع للمتصفح.')}x.disabled=false;return}
-  if(t.closest('#punch')){startPunch();return}
+  if(t.closest('#punch')){const e=emp(S.user),open=S.att.find(r=>r.emp===e.id&&!r.out);if(open){const m=Math.round((NOW()-open.in)/6e4);modal(`${mh('تأكيد الانصراف',`دخلت الساعة ${hm(open.in)}${m<60?` — قبل ${m} دقيقة فقط`:''}`)}<p>هل تريد تسجيل الانصراف الآن؟ لا يمكن التراجع بعد التسجيل.</p><div class="acts"><button class="btn pri" data-outok style="background:#b3261e;border-color:#b3261e">نعم، سجّل الانصراف</button><button class="btn" data-close>إلغاء</button></div>`);return}startPunch();return}
+  if(t.closest('[data-outok]')){closeM();startPunch();return}
   if(x=t.closest('[data-gps]')){if(x.dataset.gps==='none')punch(null);else{gpsFail=false;renderEmp();startPunch()}return}
 });
 document.addEventListener('change',async ev=>{const t=ev.target;

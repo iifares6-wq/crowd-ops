@@ -41,6 +41,7 @@ p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
 label.f{display:grid;gap:6px;font-weight:500;font-size:14px}
 input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:16px;min-height:44px;width:100%}
 textarea{min-height:90px;resize:vertical}
+input[type=password]{font-family:system-ui,-apple-system,sans-serif}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
 .hint{font-size:13px;color:var(--mut)}
 .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:14.5px;white-space:nowrap}
@@ -563,7 +564,7 @@ V.reports=()=>{S.rp.k=S.rp.k||opKey(NOW());const R=report(),ks=R.ks;const lbl={d
 
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
-async function save(name,data){if(!DL){toast('التنزيل غير متاح في هذا العرض. افتح الصفحة من claude.ai لتنزيل الملف.');return}
+async function save(name,data){if(!DL){try{const b=data instanceof Blob?data:new Blob([data]),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('تم تجهيز الملف للتنزيل')}catch(e){toast('تعذّر التنزيل في هذا المتصفح')}return}
   try{await DL.save({filename:name,data});toast('تم حفظ الملف')}catch(e){toast(e?.code==='declined'?'أُلغي التنزيل':'تعذّر التنزيل في هذا العرض')}}
 const rpName=ext=>`تقرير-الحشود-${S.rp.type==='daily'?'يومي':S.rp.type==='weekly'?'أسبوعي':'شهري'}-${S.rp.k}.${ext}`;
 async function exportXls(btn){btn.disabled=true;try{await loadJs('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');const R=report(),X=window.XLSX,wb=X.utils.book_new();

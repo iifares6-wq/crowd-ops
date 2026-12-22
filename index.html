@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>نظام عمليات الحشود</title>
-<meta name="claude:search" content="نموذج أولي تفاعلي بالعربية لنظام إدارة ومتابعة موظفي إدارة الحشود في مركز تجاري، تحت إشراف إدارة الأمن. يضم لوحة متابعة مع بلاغات كثافة الحشود، وسجل حضور مع تحقق جغرافي تجريبي وإقرار حماية البيانات، وإدارة الفعاليات واشتراطاتها، وزر طوارئ للموظف يصل لغرفة الأمن، والسعة القصوى لكل موقع، وتسليم واستلام الورديات، والورديات الثلاث، والمواقع التشغيلية، والملاحظات والمخالفات، والتقارير مع تصدير Excel وPDF، وواجهة الموظف لتسجيل الحضور. تصميم لوحة مؤسسية بالأزرق الكحلي والأبيض والرمادي، ببيانات وهمية.">
+<meta name="claude:search" content="نموذج أولي تفاعلي بالعربية لنظام إدارة ومتابعة موظفي إدارة الحشود في مركز تجاري، تحت إشراف إدارة الأمن. يضم لوحة متابعة مع بلاغات كثافة الحشود، وسجل حضور مع تحقق جغرافي تجريبي وإقرار حماية البيانات، وزر طوارئ للموظف يصل لغرفة الأمن، والسعة القصوى لكل موقع، وتسليم واستلام الورديات، والورديات الثلاث، والمواقع التشغيلية، والملاحظات والمخالفات، والتقارير مع تصدير Excel وPDF، وواجهة الموظف لتسجيل الحضور. تصميم لوحة مؤسسية بالأزرق الكحلي والأبيض والرمادي، ببيانات وهمية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -280,7 +280,7 @@ const opts=(arr,sel)=>arr.map(([v,l])=>`<option value="${esc(v)}"${String(v)===S
 const stTxt={present:['حاضر','ok'],late:['متأخر','warn'],absent:['غائب','bad'],pending:['لم يحن الوقت','plain']};
 
 /* ---------- views ---------- */
-const NAV=[['dashboard','لوحة المتابعة','grid'],['attendance','سجل الحضور','clip'],['employees','الموظفون','users'],['shifts','الورديات','clock'],['locations','المواقع والانتشار','pin'],['observations','الملاحظات والمخالفات','note'],['events','الفعاليات','cal'],['reports','التقارير','file'],['config','الإعدادات والتدقيق','sliders'],['readiness','جاهزية التشغيل','db']];
+const NAV=[['dashboard','لوحة المتابعة','grid'],['attendance','سجل الحضور','clip'],['employees','الموظفون','users'],['shifts','الورديات','clock'],['locations','المواقع والانتشار','pin'],['observations','الملاحظات والمخالفات','note'],['reports','التقارير','file'],['config','الإعدادات والتدقيق','sliders'],['readiness','جاهزية التشغيل','db']];
 const V={};
 
 V.dashboard=()=>{const t=NOW(),k=opKey(t),cs=curShift(t),a=sum(k);
@@ -354,7 +354,7 @@ function attTable(){const f=S.f,t=NOW();let rows=[];
   rows.sort((a,b)=>(a.r?.in||9e15)-(b.r?.in||9e15));
   $('#attT').innerHTML=rows.length?`<div class="scroll"><table class="tbl stack"><thead><tr><th>الموظف</th><th>الوردية</th><th>الموقع</th><th>الدخول</th><th>الانصراف</th><th>التحقق من الموقع</th><th>الحالة</th></tr></thead><tbody>${rows.map(x=>{const g=x.r?geoTxt(x.r):null,s=stTxt[x.st];return`<tr ${x.r?`data-rec="${x.r.id}"`:`data-emp="${x.e.id}"`}><td><b>${esc(x.e.name)}</b><small class="num">${esc(x.e.id)}</small></td><td>${esc(sh(x.r?.sh||x.e.sh).name)}</td><td>${esc(loc(x.e.loc)?.name)}</td><td class="num">${x.r?hm(x.r.in):'—'}</td><td class="num">${x.r?.out?hm(x.r.out):x.r?'على رأس العمل':'—'}</td><td>${g?chip(g[0],g[1]):'—'}${x.r?.rev?' '+chip('روجع','info'):''}</td><td>${chip(s[0]+(x.st==='late'?` ${x.r.lm} د`:''),s[1])}</td></tr>`}).join('')}</tbody></table></div><p class="hint" style="padding:10px 14px">${rows.length} سجل</p>`:'<p class="empty">لا توجد سجلات مطابقة</p>'}
 
-function geoSvg(pts,size=220){const G=S.settings,R=70,sc=R/G.radius,cos=Math.cos(G.lat*Math.PI/180);
+function geoSvg(pts,size=220,Z){const G=Z||S.settings,R=70,sc=R/G.radius,cos=Math.cos(G.lat*Math.PI/180);
   const dots=pts.map(p=>{let dx=(p.lng-G.lng)*111320*cos*sc,dy=-(p.lat-G.lat)*111320*sc;const m=Math.hypot(dx,dy),cap=104;if(m>cap){dx=dx/m*cap;dy=dy/m*cap}return`<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="${p.big?7:4.5}" fill="${p.ok?'var(--ok)':'var(--bad)'}" stroke="var(--card)" stroke-width="2"/>`}).join('');
   return`<svg viewBox="-115 -115 230 230" width="${size}" height="${size}" role="img" aria-label="النطاق الجغرافي المعتمد"><rect x="-115" y="-115" width="230" height="230" rx="14" fill="var(--soft)"/><circle r="${R}" fill="color-mix(in srgb,var(--navy2) 12%,transparent)" stroke="var(--navy2)" stroke-dasharray="5 5"/><path d="M-6 0h12M0-6v12" stroke="var(--navy2)"/><text y="-${R+6}" text-anchor="middle" font-size="11" fill="var(--mut)">${G.radius} م</text><text x="0" y="-100" text-anchor="middle" font-size="11" fill="var(--mut)">ش</text>${dots}</svg>`}
 function recModal(id){const r=S.att.find(a=>a.id===id),e=emp(r.emp),g=geoTxt(r),s=sh(r.sh);
@@ -365,7 +365,7 @@ function recModal(id){const r=S.att.find(a=>a.id===id),e=emp(r.emp),g=geoTxt(r),
     <dt>التحقق</dt><dd>${chip(g[0],g[1])}</dd>${r.geo!=='denied'?`<dt>الإحداثيات</dt><dd class="num">${r.lat.toFixed(5)}, ${r.lng.toFixed(5)}</dd><dt>المسافة عن المركز</dt><dd class="num">${r.dist} م (دقة ±${r.acc} م)</dd>`:'<dt>الإحداثيات</dt><dd>غير متوفرة — رفض الموظف إذن الموقع</dd>'}
     <dt>المصدر</dt><dd>تسجيل من جوال الموظف</dd>
     ${r.rev?`<dt>المراجعة</dt><dd>${esc(r.rev.res)} · ${hm(r.rev.t)}</dd>`:''}
-  </dl><div style="display:grid;place-items:center">${geoSvg(r.geo==='denied'?[]:[{lat:r.lat,lng:r.lng,ok:r.geo==='ok',big:1}])}</div></div>
+  </dl><div style="display:grid;place-items:center">${geoSvg(r.geo==='denied'?[]:[{lat:r.lat,lng:r.lng,ok:r.geo==='ok',big:1}],220,zoneOf(r.zone))}<small class="hint" style="text-align:center">${r.zone&&r.zone!=='mall'?'نطاق '+esc(loc(r.zone)?.name||'الموقع'):'نطاق المول'}</small></div></div>
   <p class="hint" style="margin-top:12px">الوقت مختوم من خادم Google، وحالة الموقع تحقّقت منها قاعدة البيانات لحظة التسجيل. لا يمكن لأي طرف تعديل الوقت أو الإحداثيات أو حذف السجل.</p>
   <div class="acts">${r.rev?'':`<button class="btn pri" data-rv="${r.id}">اعتماد بعد المراجعة</button>`}<button class="btn" data-obsfor="${e.id}">تسجيل ملاحظة</button><button class="btn" data-close>إغلاق</button></div>`)}
 
@@ -417,9 +417,17 @@ V.locations=()=>{S.locSh=S.locSh||curShift()?.id||1;const k=opKey(NOW()),s=sh(S.
     <div class="sc" style="border:0;padding:0"><div class="hd"><div><h3>${esc(l.name)}</h3><small class="hint">${esc(l.type)}</small></div>${emps.length<need?chip('عجز تعيين '+(need-emps.length),'bad'):started&&p.length<need?chip('عجز حضور '+(need-p.length),'warn'):need?chip('مغطى','ok'):chip('غير مطلوب','plain')}</div></div>
     <div style="display:flex;gap:10px;align-items:end"><label class="f" style="flex:1">الاحتياج لهذه الوردية<input type="number" min="0" max="50" value="${need}" data-req="${l.id}"></label><label class="f" style="flex:1">السعة القصوى (شخص)<input type="number" min="0" value="${l.cap||0}" data-cap="${l.id}"></label><div style="text-align:center;padding-bottom:6px"><span class="hint">حاضر</span><div class="big" style="font-size:28px">${started?p.length:'—'}</div></div></div>
     <div class="bar ${cls}"><i style="width:${need&&started?Math.min(100,p.length/need*100):0}%"></i></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${l.geo?chip(`نطاق خاص · ${l.geo.radius} م`,'ok'):chip('يستخدم نطاق المول','plain')}<button class="btn sm dan" data-delloc="${l.id}" style="margin-inline-start:auto">حذف</button><button class="btn sm" data-zone="${l.id}">${ic('pin')}${l.geo?'تعديل النطاق':'ضبط نطاق الموقع'}</button></div>
     <div class="list">${emps.map(e=>`<div class="li" style="cursor:default;min-height:44px"><div><b style="font-weight:500">${esc(e.name)}</b></div>${started?(pIds.has(e.id)?chip('حاضر','ok'):chip('غير حاضر','bad')):''}</div>`).join('')||'<p class="hint">لا يوجد موظفون معيَّنون</p>'}</div>
     ${others.length?`<select data-assign="${l.id}" aria-label="تعيين موظف"><option value="">+ تعيين موظف من موقع آخر…</option>${opts(others.map(e=>[e.id,e.name+' — '+(loc(e.loc)?.name||'')]),'')}</select>`:''}
   </section>`}).join('')}</div>`};
+function zoneForm(id){const l=loc(id),g=l.geo||{};modal(`${mh('نطاق '+esc(l.name),'الموظفون المعيّنون على هذا الموقع يتحقق حضورهم على هذا النطاق')}<form id="zoneF" class="fg" novalidate data-id="${esc(id)}">
+  <button type="button" class="btn" id="zMe" style="grid-column:1/-1">${ic('pin')}استخدم موقعي الحالي (قف في الموقع نفسه)</button>
+  <label class="f">خط العرض<input id="z_lat" inputmode="decimal" value="${g.lat??''}"></label>
+  <label class="f">خط الطول<input id="z_lng" inputmode="decimal" value="${g.lng??''}"></label>
+  <label class="f">نصف القطر (متر)<input id="z_r" type="number" min="50" max="1000" value="${g.radius||50}"><span class="hint">لا يقل عن 50 متر؛ دقة GPS داخل المباني قد تخطئ 20–30 متر.</span></label>
+  <p id="z_err" class="hint" style="color:var(--bad);grid-column:1/-1"></p>
+  <div class="acts" style="grid-column:1/-1;margin:0"><button class="btn pri" type="submit">حفظ النطاق</button>${l.geo?'<button class="btn dan" type="button" data-zoneoff="'+esc(id)+'">إلغاء النطاق الخاص</button>':''}<button class="btn" type="button" data-close>إلغاء</button></div></form>`)}
 function locForm(){modal(`${mh('إضافة موقع تشغيلي')}<form id="locF" class="fg" novalidate>
   <label class="f" style="grid-column:1/-1">اسم الموقع<input id="lf_n" required placeholder="مثال: بوابة الفندق"></label>
   <label class="f">السعة القصوى (شخص)<input type="number" min="0" value="300" id="lf_cap"></label>
@@ -537,6 +545,8 @@ async function exportPdf(btn){btn.disabled=true;toast('جارٍ إعداد مل�
 
 V.config=()=>{const G=S.settings,k=opKey(NOW());const pts=S.att.filter(a=>a.k===k&&a.geo!=='denied').map(a=>({lat:a.lat,lng:a.lng,ok:a.geo==='ok'}));
   return`<div class="ph"><div><h1>الإعدادات والتدقيق</h1><p>النطاق الجغرافي المعتمد وقواعد الحضور وسجل التدقيق</p></div></div>
+  <section class="card" style="border-color:var(--navy2)"><header><div><h2>قواعد أمان Firebase</h2><p>انسخها والصقها في Firebase ← Firestore ← Rules ← امسح القديم ← الصق ← Publish</p></div><button class="btn pri" id="copyRules">${ic('copy')}نسخ القواعد</button></header>
+    <details><summary style="cursor:pointer;min-height:32px">عرض القواعد</summary><pre style="font-size:12.5px;max-height:320px;background:var(--soft);padding:12px;border-radius:8px;direction:ltr;text-align:left">${esc(RULES)}</pre></details></section>
   <div class="g2">
   <section class="card"><header><div><h2>النطاق الجغرافي لموقع العمل</h2><p>يُقارن موقع الموظف عند التسجيل بهذا المركز ونصف القطر. التغيير لا يُعدّل السجلات السابقة.</p></div></header>
     <form id="geoF" class="fg" novalidate>
@@ -557,7 +567,8 @@ V.config=()=>{const G=S.settings,k=opKey(NOW());const pts=S.att.filter(a=>a.k===
     <div class="scroll"><table class="tbl stack"><thead><tr><th>الوقت</th><th>المنفّذ</th><th>الإجراء</th><th>التفاصيل</th></tr></thead><tbody>${[...S.audit].reverse().slice(0,60).map(a=>`<tr style="cursor:default"><td class="num">${fShort(keyOf(a.t))} ${hm(a.t)}</td><td>${esc(a.who)}</td><td>${esc(a.act)}</td><td>${esc(a.det)}</td></tr>`).join('')}</tbody></table></div>
     <p class="hint" style="margin-top:8px">آخر ${Math.min(60,S.audit.length)} قيد</p></section>`};
 
-V.readiness=()=>{const L=[['الواجهة الكاملة بالعربية وRTL','يعمل','ok','على الجوال والآيباد والكمبيوتر عبر رابط HTTPS.'],['تسجيل الدخول','يعمل','ok','حساب لكل مستخدم عبر Firebase Authentication؛ الموظف برقمه الوظيفي والأمن بالبريد.'],['الصلاحيات حسب الدور','يعمل','ok','مفروضة في قواعد قاعدة البيانات: الموظف لا يقرأ إلا بياناته.'],['قاعدة بيانات دائمة','يعمل','ok','Cloud Firestore؛ البيانات تبقى وتتزامن مباشرة بين الأجهزة.'],['حماية سجلات الحضور','يعمل','ok','الوقت من الخادم، والتكرار ممنوع، ولا تعديل ولا حذف لأي دور.'],['التحقق الجغرافي','يعمل مع تحفظ','warn','قاعدة البيانات تتحقق من المسافة، لكن الموقع مصدره جوال الموظف ويمكن تزييفه ببرامج خاصة. داخل المباني قد تقل دقة GPS.'],['سجل التدقيق','يعمل','ok','إلحاقي فقط؛ لا يمكن تعديله أو حذفه.'],['الصور المرفقة','يعمل','ok','تُصغَّر وتُحفظ مع الملاحظة (حتى 3 صور).'],['إعادة تعيين كلمة مرور الموظف','غير متاح','warn','يحتاج خادماً (Cloud Functions) على خطة Blaze المدفوعة.'],['الحذف التلقائي بعد مدة الحفظ','غير متاح','warn','يحتاج خادماً مجدولاً؛ يمكن الحذف يدوياً من لوحة Firebase.'],['تنبيهات فورية على الجوال','غير متاح','plain','مرحلة لاحقة.'],['المراجعة القانونية لنص الإقرار','مطلوبة','warn','نص الإقرار مقترح ويحتاج مراجعة وفق نظام حماية البيانات الشخصية.']];
+const RULES="rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n\n    function signedIn() { return request.auth != null; }\n    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }\n    function isAdmin() { return signedIn() && me().role == 'admin'; }\n    function myEmp() { return me().empId; }\n    function onlyChanged(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }\n    function cfg() { return get(/databases/$(database)/documents/config/settings).data; }\n    function zoneData(z) {\n      return z == 'mall' ? cfg() : get(/databases/$(database)/documents/locations/$(z)).data.geo;\n    }\n    function inside(c, lat, lng) {\n      let dy = (lat - c.lat) * 111320;\n      let dx = (lng - c.lng) * 111320 * c.cosLat;\n      return dx * dx + dy * dy <= c.radius * c.radius;\n    }\n    function geoOf(d) {\n      return d.lat == null ? 'denied' : (inside(zoneData(d.zone), d.lat, d.lng) ? 'ok' : 'out');\n    }\n    function zoneOk(d) {\n      let e = get(/databases/$(database)/documents/employees/$(myEmp())).data;\n      let L = get(/databases/$(database)/documents/locations/$(e.loc)).data;\n      return d.zone == (('geo' in L) ? e.loc : 'mall');\n    }\n\n    match /users/{uid} {\n      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());\n      allow write: if isAdmin();\n    }\n\n    match /employees/{empId} {\n      allow read: if isAdmin() || (signedIn() && myEmp() == empId);\n      allow write: if isAdmin();\n      allow update: if signedIn() && myEmp() == empId\n        && onlyChanged(['consent', 'consentAt'])\n        && request.resource.data.consentAt == request.time;\n    }\n\n    match /config/{doc} {\n      allow read: if signedIn();\n      allow write: if isAdmin();\n    }\n    match /shifts/{id} {\n      allow read: if signedIn();\n      allow write: if isAdmin();\n    }\n    match /locations/{id} {\n      allow read: if signedIn();\n      allow write: if isAdmin();\n    }\n\n    match /attendance/{id} {\n      allow read: if isAdmin() || (signedIn() && resource.data.emp == myEmp());\n      allow create: if signedIn()\n        && request.resource.data.emp == myEmp()\n        && id == request.resource.data.emp + '_' + request.resource.data.k\n        && request.resource.data.in == request.time\n        && request.resource.data.out == null\n        && zoneOk(request.resource.data)\n        && request.resource.data.geo == geoOf(request.resource.data);\n      allow update: if signedIn()\n        && resource.data.emp == myEmp()\n        && resource.data.out == null\n        && onlyChanged(['out', 'outLat', 'outLng'])\n        && request.resource.data.out == request.time;\n      allow update: if isAdmin() && onlyChanged(['rev']);\n      allow delete: if false;\n    }\n\n    match /audit/{id} {\n      allow read: if isAdmin();\n      allow create: if signedIn()\n        && request.resource.data.uid == request.auth.uid\n        && request.resource.data.t == request.time;\n      allow update, delete: if false;\n    }\n\n    match /density/{id} {\n      allow read: if isAdmin();\n      allow create: if signedIn()\n        && request.resource.data.emp == myEmp()\n        && request.resource.data.t == request.time;\n      allow update, delete: if false;\n    }\n\n    match /sos/{id} {\n      allow read: if isAdmin() || (signedIn() && resource.data.emp == myEmp());\n      allow create: if signedIn()\n        && request.resource.data.emp == myEmp()\n        && request.resource.data.t == request.time;\n      allow update: if isAdmin() && onlyChanged(['ack', 'ackBy']);\n      allow delete: if false;\n    }\n\n    match /observations/{id} {\n      allow read, create: if isAdmin();\n      allow update: if isAdmin() && onlyChanged(['fu']);\n      allow delete: if false;\n    }\n\n    match /events/{id} {\n      allow read, write: if isAdmin();\n    }\n\n    match /handovers/{id} {\n      allow read, create: if isAdmin();\n      allow update: if isAdmin() && onlyChanged(['rec', 'recBy']);\n      allow delete: if false;\n    }\n  }\n}\n";
+V.readiness=()=>{const L=[['الواجهة الكاملة بالعربية وRTL','يعمل','ok','على الجوال والآيباد والكمبيوتر عبر رابط HTTPS.'],['تسجيل الدخول','يعمل','ok','حساب لكل مستخدم عبر Firebase Authentication؛ الموظف برقمه الوظيفي والأمن بالبريد.'],['الصلاحيات حسب الدور','يعمل','ok','مفروضة في قواعد قاعدة البيانات: الموظف لا يقرأ إلا بياناته.'],['قاعدة بيانات دائمة','يعمل','ok','Cloud Firestore؛ البيانات تبقى وتتزامن مباشرة بين الأجهزة.'],['حماية سجلات الحضور','يعمل','ok','الوقت من الخادم، والتكرار ممنوع، ولا تعديل ولا حذف لأي دور.'],['التحقق الجغرافي','يعمل مع تحفظ','warn','قاعدة البيانات تتحقق من المسافة عن نطاق موقع الموظف (أو نطاق المول)، لكن الموقع مصدره جوال الموظف ويمكن تزييفه ببرامج خاصة. داخل المباني قد تقل دقة GPS.'],['سجل التدقيق','يعمل','ok','إلحاقي فقط؛ لا يمكن تعديله أو حذفه.'],['الصور المرفقة','يعمل','ok','تُصغَّر وتُحفظ مع الملاحظة (حتى 3 صور).'],['إعادة تعيين كلمة مرور الموظف','غير متاح','warn','يحتاج خادماً (Cloud Functions) على خطة Blaze المدفوعة.'],['الحذف التلقائي بعد مدة الحفظ','غير متاح','warn','يحتاج خادماً مجدولاً؛ يمكن الحذف يدوياً من لوحة Firebase.'],['تنبيهات فورية على الجوال','غير متاح','plain','مرحلة لاحقة.'],['المراجعة القانونية لنص الإقرار','مطلوبة','warn','نص الإقرار مقترح ويحتاج مراجعة وفق نظام حماية البيانات الشخصية.']];
   return`<div class="ph"><div><h1>جاهزية التشغيل</h1><p>ما يعمل الآن، وما يحتاج مرحلة لاحقة</p></div></div>
   <section class="card" style="padding:0"><div class="list">${L.map(x=>`<div class="li" style="cursor:default;padding:14px 18px;align-items:flex-start"><div><b>${x[0]}</b><small>${x[3]}</small></div>${chip(x[1],x[2])}</div>`).join('')}</div></section>`};
 
@@ -580,7 +591,7 @@ function editing(){const a=document.activeElement;return!!(a&&/^(INPUT|TEXTAREA|
 function schedule(){clearTimeout(rT);rT=setTimeout(()=>{if(editing()){pending=true;return}render()},150)}
 document.addEventListener('focusout',()=>{if(pending){pending=false;setTimeout(schedule,200)}});
 function listen(ref,fn){unsubs.push(ref.onSnapshot(s=>{try{fn(s)}catch(e){console.error(e)}schedule()},e=>{console.error(e);toast('تعذّر تحميل بعض البيانات ('+(e.code||'خطأ')+')')}))}
-function normAtt(a){a.in=D(a.in);a.out=D(a.out);const s=sh(a.sh);a.lm=0;if(s&&a.in){a.lm=Math.max(0,Math.round((a.in-win(s,a.k).s)/6e4))}a.lt=a.lm>S.settings.grace;a.dist=a.lat!=null&&a.lng!=null?Math.round(hav(S.settings.lat,S.settings.lng,a.lat,a.lng)):null;if(a.rev)a.rev={...a.rev,t:D(a.rev.t)};return a}
+function normAtt(a){a.in=D(a.in);a.out=D(a.out);const s=sh(a.sh);a.lm=0;if(s&&a.in){a.lm=Math.max(0,Math.round((a.in-win(s,a.k).s)/6e4))}a.lt=a.lm>S.settings.grace;{const Z=zoneOf(a.zone);a.dist=a.lat!=null&&a.lng!=null?Math.round(hav(Z.lat,Z.lng,a.lat,a.lng)):null}if(a.rev)a.rev={...a.rev,t:D(a.rev.t)};return a}
 const normEmp=e=>({...e,consent:e.consent===true?(D(e.consentAt)||new Date()):e.consent===false?false:null});
 function subCommon(){
   listen(db.doc('config/settings'),s=>{if(s.exists){Object.assign(S.settings,s.data());ready.cfg=true}else ready.cfg='missing'});
@@ -593,7 +604,7 @@ function subAdmin(){subCommon();const from=addDays(keyOf(NOW()),-40);
   listen(db.collection('density').where('t','>=',new Date(Date.now()-12*36e5)),s=>{S.dens=docs(s).map(d=>({...d,t:D(d.t)}))});
   listen(db.collection('sos').where('t','>=',new Date(Date.now()-7*864e5)),s=>{S.sos=docs(s).map(d=>({...d,t:D(d.t),ack:D(d.ack)})).sort((a,b)=>a.t-b.t)});
   listen(db.collection('observations'),s=>{S.obs=docs(s).map(o=>({...o,at:D(o.at),photos:o.photos||[]}))});
-  listen(db.collection('events'),s=>{S.events=docs(s).map(e=>({...e,chk:e.chk||{}}))});
+  
   listen(db.collection('handovers').orderBy('t','desc').limit(30),s=>{S.hand=docs(s).map(h=>({...h,t:D(h.t),rec:D(h.rec)})).reverse()});
   listen(db.collection('audit').orderBy('t','desc').limit(200),s=>{S.audit=docs(s).map(a=>({...a,t:D(a.t)||new Date()})).reverse()});
 }
@@ -613,7 +624,9 @@ async function ensureSeed(){
 }
 async function createLogin(empId,pass){const sec=firebase.apps.find(a=>a.name==='sec')||firebase.initializeApp(CFG,'sec');const c=await sec.auth().createUserWithEmailAndPassword(empEmail(empId),pass);const uid=c.user.uid;await sec.auth().signOut();return uid}
 async function shrink(file){const u=URL.createObjectURL(file);try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});const k=Math.min(1,800/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)}finally{URL.revokeObjectURL(u)}}
-function geoClient(lat,lng){if(lat==null)return'denied';const G=S.settings,dy=(lat-G.lat)*111320,dx=(lng-G.lng)*111320*G.cosLat;return dx*dx+dy*dy<=G.radius*G.radius?'ok':'out'}
+function zoneOf(z){const L=z&&z!=='mall'?loc(z):null;return L&&L.geo?L.geo:S.settings}
+const zoneIdFor=e=>{const L=loc(e.loc);return L&&L.geo?L.id:'mall'};
+function geoClient(lat,lng,z){if(lat==null)return'denied';const G=zoneOf(z),dy=(lat-G.lat)*111320,dx=(lng-G.lng)*111320*G.cosLat;return dx*dx+dy*dy<=G.radius*G.radius?'ok':'out'}
 
 /* ---------- employee app ---------- */
 function myWindow(e,t=NOW()){const s=sh(e.sh),k=opKey(t);for(const kk of [addDays(k,-1),k,addDays(k,1)]){const w=win(s,kk);if(t>=new Date(w.s.getTime()-S.settings.early*6e4)&&t<w.e)return{k:kk,w}}
@@ -632,7 +645,7 @@ function renderEmp(){const e=emp(S.user),t=NOW();
   let state='none';if(open)state='out';else if(doneRec)state='done';else if(mw&&!mw.next)state='in';
   const recs=S.att.filter(a=>a.emp===e.id).sort((a,b)=>b.in-a.in);const lr=recs[0];
   $('#emain').innerHTML=`<section class="card"><header><div><h2>ورديتي</h2><p>${fDay(mw?.k||opKey(t))}</p></div>${chip(state==='out'?'على رأس العمل':state==='done'?'اكتملت الوردية':state==='in'?'بانتظار تسجيل الحضور':'لا توجد وردية الآن',state==='out'?'ok':state==='in'?'warn':'plain')}</header>
-    <dl class="dl"><dt>الوردية</dt><dd>${esc(s.name)} <span class="num">${shTime(s)}</span></dd><dt>موقع التمركز</dt><dd>${esc(loc(e.loc)?.name||'—')}</dd><dt>الوقت الآن</dt><dd class="num" id="clk">${hm(t)}</dd></dl></section>
+    <dl class="dl"><dt>الوردية</dt><dd>${esc(s.name)} <span class="num">${shTime(s)}</span></dd><dt>موقع التمركز</dt><dd>${esc(loc(e.loc)?.name||'—')}</dd><dt>نطاق التحقق</dt><dd>${loc(e.loc)?.geo?`نطاق الموقع · ${loc(e.loc).geo.radius} م`:'نطاق المول'}</dd><dt>الوقت الآن</dt><dd class="num" id="clk">${hm(t)}</dd></dl></section>
   <section class="card punch">
     ${state==='in'?`<button class="pbtn" id="punch"><span>تسجيل الحضور</span><small>سيُطلب إذن الموقع</small></button>`:
       state==='out'?`<button class="pbtn out" id="punch"><span>تسجيل الانصراف</span><small>دخول ${hm(open.in)}</small></button>`:
@@ -654,11 +667,11 @@ function getPos(){return new Promise((ok,no)=>{if(!navigator.geolocation)return 
 async function punch(pos){if(busy)return;busy=true;const e=emp(S.user);
   try{const open=S.att.find(a=>a.emp===e.id&&!a.out);
     if(open){await db.doc('attendance/'+open.id).update({out:TS(),outLat:pos?.lat??null,outLng:pos?.lng??null});
-      audit(e.name,'تسجيل انصراف',`${open.id}${pos?` · ${Math.round(hav(S.settings.lat,S.settings.lng,pos.lat,pos.lng))} م`:' · دون موقع'}`);toast('تم تسجيل الانصراف')}
+      audit(e.name,'تسجيل انصراف',`${open.id}${pos?` · ${Math.round(hav(zoneOf(open.zone).lat,zoneOf(open.zone).lng,pos.lat,pos.lng))} م`:' · دون موقع'}`);toast('تم تسجيل الانصراف')}
     else{const mw=myWindow(e,NOW());if(!mw||mw.next){toast('لا توجد وردية متاحة للتسجيل الآن');return}
       if(S.att.some(a=>a.emp===e.id&&a.k===mw.k)){toast('يوجد تسجيل حضور سابق لهذه الوردية');return}
-      const lat=pos?.lat??null,lng=pos?.lng??null,geo=geoClient(lat,lng);
-      await db.doc(`attendance/${e.id}_${mw.k}`).set({emp:e.id,k:mw.k,sh:e.sh,in:TS(),out:null,lat,lng,acc:pos?.acc??null,geo,rev:null});
+      const lat=pos?.lat??null,lng=pos?.lng??null,zone=zoneIdFor(e),geo=geoClient(lat,lng,zone);
+      await db.doc(`attendance/${e.id}_${mw.k}`).set({emp:e.id,k:mw.k,sh:e.sh,in:TS(),out:null,lat,lng,acc:pos?.acc??null,geo,zone,rev:null});
       audit(e.name,'تسجيل حضور',`${e.id}_${mw.k} · ${geoTxt({geo})[0]}`);
       toast(geo==='ok'?'تم تسجيل الحضور — الموقع داخل النطاق':geo==='out'?'تم التسجيل مع تنبيه: الموقع خارج النطاق':'تم التسجيل بدون موقع، وسيظهر لإدارة الأمن كغير متحقق')}
     gpsFail=false}catch(x){fail(x)}finally{busy=false;renderEmp()}}
@@ -713,6 +726,13 @@ document.addEventListener('click',async ev=>{const t=ev.target;let x;
   if(t.closest('#addEmp')){empForm(null);return}
   if(t.closest('#addLoc')){locForm();return}
   if(t.closest('#addEv')){evForm();return}
+  if(x=t.closest('[data-zone]')){zoneForm(x.dataset.zone);return}
+  if(x=t.closest('[data-delloc]')){const l=loc(x.dataset.delloc),n=S.emps.filter(e=>e.loc===l.id).length;
+    if(n){modal(`${mh('لا يمكن حذف '+esc(l.name))}<p>عليه ${n} موظف معيّن. انقلهم لموقع آخر أولاً، ثم احذفه.</p><div class="acts"><button class="btn" data-close>حسناً</button></div>`);return}
+    modal(`${mh('حذف '+esc(l.name)+'؟')}<p>سيُحذف الموقع من القائمة. سجلات الحضور السابقة تبقى كما هي.</p><div class="acts"><button class="btn pri" data-dellocok="${esc(l.id)}" style="background:#b3261e;border-color:#b3261e">نعم، احذف</button><button class="btn" data-close>إلغاء</button></div>`);return}
+  if(x=t.closest('[data-dellocok]')){const l=loc(x.dataset.dellocok);closeM();db.doc('locations/'+l.id).delete().then(()=>{audit(me.name,'حذف موقع تشغيلي',l.name);toast('تم حذف '+l.name)}).catch(fail);return}
+  if(x=t.closest('#zMe')){x.disabled=true;try{const p=await getPos();$('#z_lat').value=p.lat.toFixed(6);$('#z_lng').value=p.lng.toFixed(6);$('#z_err').textContent=`تم أخذ موقعك (دقة ±${p.acc} م). اضغط «حفظ النطاق».`}catch(e){$('#z_err').textContent='تعذّر تحديد موقعك. فعّل خدمة الموقع للمتصفح.'}x.disabled=false;return}
+  if(x=t.closest('[data-zoneoff]')){const l=loc(x.dataset.zoneoff);db.doc('locations/'+l.id).update({geo:firebase.firestore.FieldValue.delete()}).then(()=>{audit(me.name,'إلغاء نطاق موقع',l.name);toast('عاد الموقع لنطاق المول')}).catch(fail);closeM();return}
   if(t.closest('#sosOpen')){modal(`${mh('بلاغ طوارئ','اختر نوع الحالة؛ يصل البلاغ لشاشة إدارة الأمن مع موقعك')}<div class="denb">${SOS.map(x=>`<button class="btn" data-sos="${esc(x)}" style="border-color:var(--bad);min-height:64px">${esc(x)}</button>`).join('')}</div><p class="hint" style="margin-top:12px">البلاغ لا يصل للجهات الرسمية. في الخطر الحقيقي اتصل بـ 911.</p>`);return}
   if(x=t.closest('[data-sos]')){const e=emp(S.user),ty=x.dataset.sos;closeM();db.collection('sos').add({emp:e.id,loc:e.loc||'',type:ty,t:TS(),ack:null,ackBy:null}).then(()=>{audit(e.name,'بلاغ طوارئ',`${ty} · ${loc(e.loc)?.name||''}`);toast('أُرسل بلاغ الطوارئ لإدارة الأمن')}).catch(fail);return}
   if(t.closest('#hoSave')){const cs=curShift(),txt=$('#hoT').value.trim();if(!cs)return;if(txt.length<5){$('#ho_err').textContent='اكتب ملاحظات التسليم.';return}const k=opKey(NOW()),to=cs.id%3+1;
@@ -730,6 +750,7 @@ document.addEventListener('click',async ev=>{const t=ev.target;let x;
   if(x=t.closest('#xls')){exportXls(x);return}
   if(x=t.closest('#pdf')){exportPdf(x);return}
   if(x=t.closest('#gMe')){x.disabled=true;try{const p=await getPos();$('#gLat').value=p.lat.toFixed(6);$('#gLng').value=p.lng.toFixed(6);toast(`تم أخذ موقعك الحالي (دقة ±${p.acc} م). اضغط «حفظ الإعدادات».`)}catch(e){toast('تعذّر تحديد موقعك. فعّل خدمة الموقع للمتصفح.')}x.disabled=false;return}
+  if(t.closest('#copyRules')){try{await navigator.clipboard.writeText(RULES);toast('تم نسخ القواعد. الصقها في Firebase ← Rules')}catch(e){const d=t.closest('section').querySelector('details');d.open=true;toast('النسخ ما اشتغل؛ حدّد النص من «عرض القواعد» وانسخه')}return}
   if(t.closest('#punch')){const e=emp(S.user),open=S.att.find(r=>r.emp===e.id&&!r.out);if(open){const m=Math.round((NOW()-open.in)/6e4);modal(`${mh('تأكيد الانصراف',`دخلت الساعة ${hm(open.in)}${m<60?` — قبل ${m} دقيقة فقط`:''}`)}<p>هل تريد تسجيل الانصراف الآن؟ لا يمكن التراجع بعد التسجيل.</p><div class="acts"><button class="btn pri" data-outok style="background:#b3261e;border-color:#b3261e">نعم، سجّل الانصراف</button><button class="btn" data-close>إلغاء</button></div>`);return}startPunch();return}
   if(t.closest('[data-outok]')){closeM();startPunch();return}
   if(x=t.closest('[data-gps]')){if(x.dataset.gps==='none')punch(null);else{gpsFail=false;renderEmp();startPunch()}return}
@@ -767,6 +788,9 @@ document.addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.tar
         const b=db.batch();b.set(db.doc('users/'+uid),{role:'emp',empId:i,name:n});b.set(db.doc('employees/'+i),{...d,uid,consent:null,created:TS()});await b.commit();
         audit(me.name,'إضافة موظف',`${i} · ${n}`);toast(`أُضيف ${n}. يدخل بالرقم ${i} وكلمة المرور التي أدخلتها.`)}
       closeM();if(id)toast('تم الحفظ')}catch(e){btn.disabled=false;err.textContent='';fail(e)}return}
+  if(f.id==='zoneF'){const l=loc(f.dataset.id),la=parseFloat($('#z_lat').value),ln=parseFloat($('#z_lng').value),r=parseInt($('#z_r').value),err=$('#z_err');
+    if(!(la>=-90&&la<=90&&ln>=-180&&ln<=180))return err.textContent='إحداثيات غير صحيحة.';if(!(r>=50&&r<=1000))return err.textContent='نصف القطر بين 50 و1000 متر.';
+    db.doc('locations/'+l.id).update({geo:{lat:la,lng:ln,cosLat:Math.cos(la*Math.PI/180),radius:r}}).then(()=>{audit(me.name,'ضبط نطاق موقع',`${l.name} · ${la.toFixed(5)}, ${ln.toFixed(5)} · ${r} م`);toast('تم حفظ نطاق '+l.name)}).catch(fail);closeM();return}
   if(f.id==='locF'){const n=$('#lf_n').value.trim();if(!n)return $('#lf_err').textContent='أدخل اسم الموقع.';
     db.collection('locations').add({name:n,type:$('#lf_t').value,cap:Math.max(0,parseInt($('#lf_cap').value)||0),order:S.locs.length+1,req:Object.fromEntries(S.shifts.map(s=>[s.id,Math.max(0,parseInt($('#lf_'+s.id).value)||0)]))}).then(()=>{audit(me.name,'إضافة موقع تشغيلي',n);toast('تمت إضافة الموقع')}).catch(fail);closeM();return}
   if(f.id==='evF'){const n=$('#vf_n').value.trim(),x=parseInt($('#vf_x').value),m=parseInt($('#vf_m').value)||0,k=$('#vf_k').value,err=$('#vf_err');if(!n)return err.textContent='أدخل اسم الفعالية.';if(!k)return err.textContent='اختر التاريخ.';if(!(x>0))return err.textContent='أدخل الحضور المتوقع.';

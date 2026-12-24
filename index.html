@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>نظام عمليات الحشود</title>
-<meta name="claude:search" content="نموذج أولي تفاعلي بالعربية لنظام إدارة ومتابعة موظفي إدارة الحشود في مركز تجاري، تحت إشراف إدارة الأمن. يضم لوحة متابعة مع بلاغات كثافة الحشود، وسجل حضور مع تحقق جغرافي تجريبي وإقرار حماية البيانات، وزر طوارئ للموظف يصل لغرفة الأمن، والسعة القصوى لكل موقع، وتسليم واستلام الورديات، والورديات الثلاث، والمواقع التشغيلية، والملاحظات والمخالفات، والتقارير مع تصدير Excel وPDF، وواجهة الموظف لتسجيل الحضور. تصميم لوحة مؤسسية بالأزرق الكحلي والأبيض والرمادي، ببيانات وهمية.">
+<meta name="claude:search" content="نظام عربي لإدارة ومتابعة موظفي إدارة الحشود في مركز تجاري تحت إشراف إدارة الأمن، مربوط بقاعدة بيانات Firebase. يدخل الموظف برقمه الوظيفي ويسجل حضوره مع تحقق جغرافي، وتتابع إدارة الأمن لوحة المتابعة والورديات والمواقع ونطاقاتها والملاحظات وبلاغات الطوارئ والكثافة والتقارير. تصميم لوحة مؤسسية بالأزرق الكحلي.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -68,7 +68,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     </svg>
     <div style="position:relative">
       <h1>نظام إدارة عمليات الحشود</h1>
-      <p>متابعة حضور موظفي شركة إدارة الحشود المؤقتين، وتوزيعهم على المواقع التشغيلية عبر الورديات الثلاث، وتسجيل الملاحظات وإعداد التقارير — تحت إشراف إدارة الأمن.</p>
+      <p>متابعة حضور موظفي شركة إدارة الحشود المؤقتين، وتوزيعهم على المواقع التشغيلية عبر الورديات، وتسجيل الملاحظات وإعداد التقارير — تحت إشراف إدارة الأمن.</p>
     </div>
   </div>
   <div class="side">
@@ -218,14 +218,16 @@ const P={grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3"
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
 const icons=root=>root.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=ic(e.dataset.i);});
 const pad=n=>String(n).padStart(2,'0');
-const hm=d=>d?pad(d.getHours())+':'+pad(d.getMinutes()):'—';
-const keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const fromKey=(k,m=0)=>{const[y,mo,d]=k.split('-').map(Number);return new Date(y,mo-1,d,0,m)};
-const addDays=(k,n)=>{const d=fromKey(k);d.setDate(d.getDate()+n);return keyOf(d)};
+const TZ=3*36e5;/* توقيت مكة المكرمة UTC+3 ثابت مهما كان توقيت الجهاز */
+const RT=d=>new Date(d.getTime()+TZ);
+const hm=d=>{if(!d)return'—';const x=RT(d);return pad(x.getUTCHours())+':'+pad(x.getUTCMinutes())};
+const keyOf=d=>{const x=RT(d);return x.getUTCFullYear()+'-'+pad(x.getUTCMonth()+1)+'-'+pad(x.getUTCDate())};
+const fromKey=(k,m=0)=>{const[y,mo,d]=k.split('-').map(Number);return new Date(Date.UTC(y,mo-1,d,0,m)-TZ)};
+const addDays=(k,n)=>keyOf(new Date(fromKey(k,720).getTime()+n*864e5));
 const mins=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
 const LOC='ar-u-ca-gregory-nu-latn';
-const fD=new Intl.DateTimeFormat(LOC,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-const fS=new Intl.DateTimeFormat(LOC,{day:'numeric',month:'long'});
+const fD=new Intl.DateTimeFormat(LOC,{timeZone:'Asia/Riyadh',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const fS=new Intl.DateTimeFormat(LOC,{timeZone:'Asia/Riyadh',day:'numeric',month:'long'});
 const fDay=k=>fD.format(fromKey(k,720)), fShort=k=>fS.format(fromKey(k,720));
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 const NOW=()=>new Date();
@@ -293,7 +295,7 @@ V.dashboard=()=>{const t=NOW(),k=opKey(t),cs=curShift(t),a=sum(k);
   return`<div class="ph"><div><h1>لوحة المتابعة الأمنية</h1><p>اليوم التشغيلي ${fDay(k)}</p></div></div>
   ${hoCard()}
   <div class="kpis">
-    <div class="kpi"><span>القوة المطلوبة</span><b>${a.req}</b><small>للورديات الثلاث · ${reqSoFar} حتى الآن</small></div>
+    <div class="kpi"><span>القوة المطلوبة</span><b>${a.req}</b><small>لكل الورديات · ${reqSoFar} حتى الآن</small></div>
     <div class="kpi ok"><span>الحاضرون</span><b>${a.present}</b><small>من ${a.sched} مجدولين</small></div>
     <div class="kpi bad"><span>الغائبون</span><b>${a.absent}</b><small>بعد انتهاء فترة السماح</small></div>
     <div class="kpi warn"><span>المتأخرون</span><b>${a.late}</b><small>أكثر من ${S.settings.grace} دقائق</small></div>
@@ -802,7 +804,7 @@ document.addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.tar
   if(f.id==='evF'){const n=$('#vf_n').value.trim(),x=parseInt($('#vf_x').value),m=parseInt($('#vf_m').value)||0,k=$('#vf_k').value,err=$('#vf_err');if(!n)return err.textContent='أدخل اسم الفعالية.';if(!k)return err.textContent='اختر التاريخ.';if(!(x>0))return err.textContent='أدخل الحضور المتوقع.';
     db.collection('events').add({name:n,k,start:$('#vf_s').value||'16:00',end:$('#vf_e').value||'22:00',loc:$('#vf_l').value,exp:x,extra:Math.max(0,m),chk:Object.fromEntries(EVCHK.map(c=>[c[0],false])),note:$('#vf_t').value.trim()}).then(()=>{audit(me.name,'إضافة فعالية',`${n} · ${k} · ${x} زائر`);toast(x>5000?'أُضيفت الفعالية — يلزم التعاقد مع شركة تنظيم حشود':'أُضيفت الفعالية')}).catch(fail);closeM();return}
   if(f.id==='obsF'){const e=$('#of_e').value,d=$('#of_d').value.trim(),err=$('#of_err');if(!e)return err.textContent='اختر الموظف.';if(d.length<5)return err.textContent='أضف وصفاً واضحاً للملاحظة.';
-    const at=$('#of_t').value?new Date($('#of_t').value):new Date(),cat=$('#of_c').value;const o={emp:e,at,loc:$('#of_l').value,cat,desc:d,photos:photoUrls,action:$('#of_a').value.trim(),fu:$('#of_f').value,by:me.name,t:TS()};photoUrls=[];
+    const ov=$('#of_t').value,at=ov?fromKey(ov.slice(0,10),(+ov.slice(11,13))*60+(+ov.slice(14,16))):new Date(),cat=$('#of_c').value;const o={emp:e,at,loc:$('#of_l').value,cat,desc:d,photos:photoUrls,action:$('#of_a').value.trim(),fu:$('#of_f').value,by:me.name,t:TS()};photoUrls=[];
     db.collection('observations').add(o).then(()=>{audit(me.name,'تسجيل ملاحظة',`${emp(e)?.name||e} · ${cat}`);toast('تم تسجيل الملاحظة')}).catch(fail);closeM();if(view()!=='observations')location.hash='observations';return}
   if(f.id==='geoF'){const rt=parseInt($('#gRet').value),la=parseFloat($('#gLat').value),ln=parseFloat($('#gLng').value),r=parseInt($('#gRad').value),g=parseInt($('#gGr').value),ea=parseInt($('#gEa').value),err=$('#g_err');
     if(!(rt>=1&&rt<=60))return err.textContent='مدة الحفظ بين 1 و60 شهراً.';
